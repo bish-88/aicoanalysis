@@ -271,7 +271,7 @@ body{padding:24px 16px 48px}
       <div class="ac-kpi" id="kpi-sales"><span class="ac-kpi-l">5店合計 販売高</span><span class="ac-kpi-v dash-skeleton" data-source="week_sum" data-field="sales">—</span><span class="ac-kpi-s">前週比 <span class="ac-delta" data-source="week_sum" data-field="sales_wow">—</span></span><div class="ac-spark" data-source="week_sum"></div></div>
       <div class="ac-kpi" id="kpi-gp"><span class="ac-kpi-l">5店合計 荒利益高</span><span class="ac-kpi-v dash-skeleton" data-source="week_sum" data-field="gross_profit">—</span><span class="ac-kpi-s">前週比 <span class="ac-delta" data-source="week_sum" data-field="gp_wow">—</span></span><div class="ac-spark" data-source="week_sum"></div></div>
       <div class="ac-kpi" id="kpi-gprate"><span class="ac-kpi-l">5店合計 荒利率（荒利益高÷販売高）</span><span class="ac-kpi-v dash-skeleton" data-source="week_sum" data-field="gp_rate">—</span><span class="ac-kpi-s">前週差 <span class="ac-delta" data-source="week_sum" data-field="gp_rate_diff">—</span></span><div class="ac-spark" data-source="week_sum"></div></div>
-      <div class="ac-kpi" id="kpi-loss"><span class="ac-kpi-l">5店合計 ロス額（値引＋廃棄）</span><span class="ac-kpi-v dash-skeleton" data-source="week_sum" data-field="loss">—</span><span class="ac-kpi-s">ロス率 <span class="lr" data-source="week_sum" data-field="loss_rate">—</span> 前週差 <span class="lrd ac-delta" data-source="week_sum" data-field="loss_rate_diff">—</span></span><div class="ac-spark" data-source="week_sum"></div></div>
+      <div class="ac-kpi" id="kpi-loss"><span class="ac-kpi-l">5店合計 売変III高（値引＋廃棄）</span><span class="ac-kpi-v dash-skeleton" data-source="week_sum" data-field="loss">—</span><span class="ac-kpi-s">売変III率 <span class="lr" data-source="week_sum" data-field="loss_rate">—</span> 前週差 <span class="lrd ac-delta" data-source="week_sum" data-field="loss_rate_diff">—</span></span><div class="ac-spark" data-source="week_sum"></div></div>
     </div>
 
     <div class="ac-card" id="scorecard">
@@ -287,8 +287,8 @@ body{padding:24px 16px 48px}
             <th data-source="store_week" data-field="discount_rate">値引率</th>
             <th data-field="waste">廃棄高</th>
             <th data-source="store_week" data-field="waste_rate">廃棄率</th>
-            <th data-source="store_week" data-field="loss">ロス額<br>（値引＋廃棄）</th>
-            <th data-source="store_week" data-field="loss_rate">ロス率<br>（÷販売高）</th>
+            <th data-source="store_week" data-field="loss">売変III高<br>（値引＋廃棄）</th>
+            <th data-source="store_week" data-field="loss_rate">売変III率<br>（÷仕入高）</th>
             <th data-source="store_week" data-field="sell_rate">販売率</th>
             <th data-field="gross_profit">荒利益高</th>
             <th data-field="gp_yoy">荒利前年比</th>
@@ -307,7 +307,7 @@ body{padding:24px 16px 48px}
         <div class="ac-chart" id="gp-trend" data-source="weekly_total"></div>
       </div>
       <div class="ac-card" id="loss-card">
-        <h2>ロス率と荒利率</h2>
+        <h2>売変III率と荒利率</h2>
         <p class="ac-note">選んだ週の店舗ごとの位置です。左上ほど、値引と廃棄が少なく荒利が残っています。</p>
         <div class="ac-chart" id="loss-scatter" data-source="store_week"></div>
       </div>
@@ -346,15 +346,15 @@ body{padding:24px 16px 48px}
     </div>
 
     <div class="ac-card" id="sim-card">
-      <h2>ロスを減らしたら、荒利益高はいくら増える？</h2>
-      <label class="ac-range" for="sim-ratio">ロス（値引＋廃棄）を減らす割合
+      <h2>売変IIIを減らしたら、荒利益高はいくら増える？</h2>
+      <label class="ac-range" for="sim-ratio">売変III（値引＋廃棄）を減らす割合
         <span class="ac-range-row"><input type="range" id="sim-ratio" min="10" max="50" step="10" value="20"><output id="sim-ratio-o" for="sim-ratio">2割</output></span>
       </label>
       <div class="ac-scroll">
         <table class="ac-table ac-sim-table" id="sim-table" data-source="opportunity" data-row-key="key">
           <thead><tr>
             <th data-field="store">店舗</th>
-            <th data-field="loss_day">今のロス／日</th>
+            <th data-field="loss_day">今の売変III／日</th>
             <th>減らす額／日</th>
             <th>荒利益高の増加／日</th>
             <th>1か月（30日）</th>
@@ -367,8 +367,8 @@ body{padding:24px 16px 48px}
     </div>
 
     <div class="ac-card" id="sim-cats">
-      <h2>まずここから：ロスが大きいカテゴリ</h2>
-      <p class="ac-note">店ごとに、ロス額（値引＋廃棄）が大きいカテゴリ上位3つです。上で選んだ割合だけ減らした場合の増加額を出しています。</p>
+      <h2>まずここから：売変IIIが大きいカテゴリ</h2>
+      <p class="ac-note">店ごとに、売変III高（値引＋廃棄）が大きいカテゴリ上位3つです。上で選んだ割合だけ減らした場合の増加額を出しています。</p>
       <div class="ac-store-grid" id="sim-cat-grid"></div>
     </div>
 
@@ -382,9 +382,9 @@ body{padding:24px 16px 48px}
       </div>
       <div class="ac-chart" id="fit-chart" data-source="store_week gp_model"></div>
       <ul class="ac-list">
-        <li>点は1店舗の1週。ロス率が高い週ほど、荒利率がまっすぐ下がっています。点線が式の線です。</li>
+        <li>点は1店舗の1週。売変III率が高い週ほど、荒利率がまっすぐ下がっています。点線が式の線です。</li>
         <li>売上が変わらない前提です。発注を減らしすぎると売り逃しが出ることがあります。</li>
-        <li>同じ店で比べると、ロスが多い週ほど販売前年比は低い傾向でした。売れない週に並べる量を減らせていないことがロスの主な原因です。</li>
+        <li>同じ店で比べると、売変IIIが多い週ほど販売前年比は低い傾向でした。売れない週に並べる量を減らせていないことが売変IIIの主な原因です。</li>
       </ul>
     </details>
   </section>
@@ -397,27 +397,27 @@ body{padding:24px 16px 48px}
     </div>
 
     <div class="ac-kpis">
-      <div class="ac-kpi"><span class="ac-kpi-l">5店のロス（値引＋廃棄）28日</span><span class="ac-kpi-v" id="sup-k1" data-source="support_period">—</span><span class="ac-kpi-s">売価ベース</span></div>
+      <div class="ac-kpi"><span class="ac-kpi-l">5店の売変III（値引＋廃棄）28日</span><span class="ac-kpi-v" id="sup-k1" data-source="support_period">—</span><span class="ac-kpi-s">売価ベース</span></div>
       <div class="ac-kpi"><span class="ac-kpi-l">もらった本部支援 28日（売価）</span><span class="ac-kpi-v" id="sup-k2" data-source="support_period">—</span><span class="ac-kpi-s" id="sup-k2s">—</span></div>
       <div class="ac-kpi"><span class="ac-kpi-l">本部支援額（原価・精算書の額）</span><span class="ac-kpi-v" id="sup-k3" data-source="support_period">—</span><span class="ac-kpi-s">荒利益に加わる額</span></div>
-      <div class="ac-kpi"><span class="ac-kpi-l">支援を引いた残りのロス 28日</span><span class="ac-kpi-v" id="sup-k4" data-source="support_period">—</span><span class="ac-kpi-s">お店が負担している分</span></div>
+      <div class="ac-kpi"><span class="ac-kpi-l">支援を引いた残りの売変III 28日</span><span class="ac-kpi-v" id="sup-k4" data-source="support_period">—</span><span class="ac-kpi-s">お店が負担している分</span></div>
     </div>
 
     <div class="ac-card" id="sup-table-card">
-      <h2 id="sup-table-title">店舗ごと：ロスと支援</h2>
-      <p class="ac-note">カバー率 ＝ 支援額（売価）÷ ロス額。支援後の前年比が100%未満は赤（荒利）、100%超は赤（ロス）。</p>
+      <h2 id="sup-table-title">店舗ごと：売変IIIと支援</h2>
+      <p class="ac-note">カバー率 ＝ 支援額（売価）÷ 売変III高。支援後の前年比が100%未満は赤（荒利）、100%超は赤（売変III）。</p>
       <div class="ac-scroll">
         <table class="ac-table" id="sup-table" data-source="support_period" data-row-key="key">
           <thead><tr>
             <th data-field="store">店舗</th>
-            <th data-field="loss_28d">ロス額</th>
+            <th data-field="loss_28d">売変III高</th>
             <th data-field="support_baika_28d">支援（売価）</th>
             <th data-field="cover_rate">カバー率</th>
             <th data-field="support_B">支援（原価）</th>
             <th data-field="gp_rate">荒利率<br>支援前</th>
             <th data-field="gp_after_rate">荒利率<br>支援後</th>
             <th data-field="gp_after_yoy">支援後荒利<br>前年比</th>
-            <th data-field="loss_after_yoy">支援後ロス<br>前年比</th>
+            <th data-field="loss_after_yoy">支援後売変III<br>前年比</th>
             <th>判定</th>
           </tr></thead>
           <tbody></tbody>
@@ -426,12 +426,12 @@ body{padding:24px 16px 48px}
     </div>
 
     <div class="ac-card" id="sup-week-card">
-      <div class="ac-cmp-head"><h2 id="sup-week-title">週ごとのロスと支援</h2><div class="ac-chips" id="sup-stores" role="group" aria-label="店舗"></div></div>
-      <p class="ac-note">棒＝ロス額（値引＋廃棄、1日）。濃い部分が本部支援でカバーされた額（売価）。</p>
+      <div class="ac-cmp-head"><h2 id="sup-week-title">週ごとの売変IIIと支援</h2><div class="ac-chips" id="sup-stores" role="group" aria-label="店舗"></div></div>
+      <p class="ac-note">棒＝売変III高（値引＋廃棄、1日）。濃い部分が本部支援でカバーされた額（売価）。</p>
       <div class="ac-chart" id="sup-chart" data-source="support_weekly"></div>
       <div class="ac-scroll ac-tall">
         <table class="ac-table" id="sup-week-table" data-source="support_weekly" data-row-key="key">
-          <thead><tr><th data-field="week_start">週</th><th data-field="sales">販売高</th><th data-field="loss">ロス額</th><th data-field="support_baika">支援（売価）</th><th>カバー率</th><th data-field="gp">荒利 支援前</th><th data-field="gp_after">荒利 支援後</th><th data-field="gp_after_yoy">支援後荒利前年比</th><th data-field="loss_after_yoy">支援後ロス前年比</th></tr></thead>
+          <thead><tr><th data-field="week_start">週</th><th data-field="sales">販売高</th><th data-field="loss">売変III高</th><th data-field="support_baika">支援（売価）</th><th>カバー率</th><th data-field="gp">荒利 支援前</th><th data-field="gp_after">荒利 支援後</th><th data-field="gp_after_yoy">支援後荒利前年比</th><th data-field="loss_after_yoy">支援後売変III前年比</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -441,9 +441,9 @@ body{padding:24px 16px 48px}
       <h2>確認したこと</h2>
       <ul class="ac-list">
         <li><b>計算は正しい：</b>11回分×20店の全500店週で、売変高Ⅲ＝廃棄＋値引、支援後売変＝売変−支援（売価）、支援後荒利＝荒利＋支援（原価）がすべて一致しました。精算書の28日累計（B）も、週の支援額の合計とほぼ一致します（青山三だけ＋6%）。</li>
-        <li><b>支援はロスに比例して増える：</b>ロスが100円増えると、支援は売価で約49円（原価で約32円）増えます。支援でロスの3割前後は戻りますが、7割はお店の負担のままです。</li>
-        <li><b>支援があっても前年を下回る：</b>5店とも、支援後の荒利は前年より低く、支援後のロスは前年より多い状態です。支援がロスの増加を隠している形で、「このままでよい」とは言えません。</li>
-        <li><b>以前のデータ（AI.CO週次）との違い：</b>AI.CO週次は火〜日の6日間の速報、このレポートは火〜月の7日間の確定値です。同じ週でも販売高が−5%〜＋14%違う週があります（特に9/22・9/29の連休前後）。荒利・ロス・支援はこのレポートの確定値を正とします。</li>
+        <li><b>支援は売変IIIに比例して増える：</b>売変IIIが100円増えると、支援は売価で約49円（原価で約32円）増えます。支援で売変IIIの3割前後は戻りますが、7割はお店の負担のままです。</li>
+        <li><b>支援があっても前年を下回る：</b>5店とも、支援後の荒利は前年より低く、支援後の売変IIIは前年より多い状態です。支援が売変IIIの増加を隠している形で、「このままでよい」とは言えません。</li>
+        <li><b>以前のデータ（AI.CO週次）との違い：</b>AI.CO週次は火〜日の6日間の速報、このレポートは火〜月の7日間の確定値です。同じ週でも販売高が−5%〜＋14%違う週があります（特に9/22・9/29の連休前後）。荒利・売変III・支援はこのレポートの確定値を正とします。</li>
       </ul>
     </div>
   </section>
@@ -493,8 +493,8 @@ body{padding:24px 16px 48px}
             <th data-field="waste">廃棄高</th>
             <th data-source="store_week" data-field="waste_rate">廃棄率</th>
             <th data-field="waste_yoy">廃棄前年比</th>
-            <th data-source="store_week" data-field="loss">ロス額<br>（値引＋廃棄）</th>
-            <th data-source="store_week" data-field="loss_rate">ロス率<br>（÷販売高）</th>
+            <th data-source="store_week" data-field="loss">売変III高<br>（値引＋廃棄）</th>
+            <th data-source="store_week" data-field="loss_rate">売変III率<br>（÷仕入高）</th>
             <th data-source="store_week" data-field="sell_rate">販売率</th>
             <th data-field="gross_profit">荒利益高</th>
             <th data-field="gp_yoy">荒利前年比</th>
@@ -561,8 +561,8 @@ body{padding:24px 16px 48px}
             <th data-source="month_rates" data-field="discount_rate">値引率</th>
             <th data-field="waste">廃棄高</th>
             <th data-source="month_rates" data-field="waste_rate">廃棄率</th>
-            <th data-source="month_rates" data-field="loss">ロス額<br>（値引＋廃棄）</th>
-            <th data-source="month_rates" data-field="loss_rate">ロス率<br>（÷販売高）</th>
+            <th data-source="month_rates" data-field="loss">売変III高<br>（値引＋廃棄）</th>
+            <th data-source="month_rates" data-field="loss_rate">売変III率<br>（÷仕入高）</th>
             <th data-source="month_rates" data-field="sell_rate">販売率</th>
             <th data-field="gross_profit">荒利益高</th>
             <th data-field="gp_yoy">荒利前年比</th>
@@ -593,9 +593,9 @@ body{padding:24px 16px 48px}
       <h2>判定のルール</h2>
       <dl class="ac-dl">
         <dt>販売率</dt><dd>販売高 ÷（販売高 ＋ 値引高 ＋ 廃棄高）。並べた量のうち売れた割合です。</dd>
-        <dt>ロス率</dt><dd>（値引高 ＋ 廃棄高）÷ 販売高。</dd>
-        <dt><span class="ac-drv up">▲ 上げるべき</span></dt><dd>次の3つがそろったときだけ：販売率が90%より上、採用SKUが100%以下、ロス率（値引＋廃棄）が8%以下。売れ残りが少なく、もっと並べても売れる余地があります。</dd>
-        <dt><span class="ac-drv hold">→ 上げない</span></dt><dd>販売率は90%より上でも、ロス率（値引＋廃棄）が8%を超えている。上げるとロスが増えるため、今のまま。</dd>
+        <dt>売変III率</dt><dd>（値引高 ＋ 廃棄高）÷ 仕入高。仕入高 ＝ 販売高 ＋ 値引高 ＋ 廃棄高。売変III率 ＋ 販売率 ＝ 100%。</dd>
+        <dt><span class="ac-drv up">▲ 上げるべき</span></dt><dd>次の3つがそろったときだけ：販売率が90%より上、採用SKUが100%以下、売変III率（値引＋廃棄）が8%以下。売れ残りが少なく、もっと並べても売れる余地があります。</dd>
+        <dt><span class="ac-drv hold">→ 上げない</span></dt><dd>販売率は90%より上でも、売変III率（値引＋廃棄）が8%を超えている。上げると売変IIIが増えるため、今のまま。</dd>
         <dt><span class="ac-drv down">▼ 下げる検討</span></dt><dd>販売率が90%以下で、採用SKUが100%。品揃えは推奨どおりなのに売れ残っているので、ドライバを下げる候補です。</dd>
         <dt><span class="ac-drv over">SKU多い</span></dt><dd>採用SKUが100%を超えている。推奨より多く並べているので、ドライバを上げる前（販売率90%超）でも下げる前（90%以下）でも、まず推奨（100%）にそろえます。</dd>
         <dt><span class="ac-drv sku">SKU不足</span></dt><dd>販売率が90%以下で、採用SKUが100%未満。ドライバを触る前に、まず採用SKUを100%にそろえて確認します。</dd>
@@ -609,7 +609,7 @@ body{padding:24px 16px 48px}
     <div class="ac-card" id="drv-detail-card">
       <div class="ac-cmp-head"><h2 id="drv-detail-title">店舗の詳細</h2><div class="ac-chips" id="drv-stores" role="group" aria-label="店舗"></div></div>
       <p class="ac-note">「直近4週」は、選んだ週までの4週の判定です（左が古い週）。同じ判定が続くカテゴリほど、確実に手を打てます。</p>
-      <div class="ac-scroll"><table class="ac-table" id="drv-table"><thead><tr><th>カテゴリ</th><th>販売高</th><th>値引高</th><th>廃棄高</th><th>販売率</th><th>ロス率<br>（値引＋廃棄）÷販売高</th><th>採用SKU率</th><th>判定</th><th>直近4週</th></tr></thead><tbody></tbody></table></div>
+      <div class="ac-scroll"><table class="ac-table" id="drv-table"><thead><tr><th>カテゴリ</th><th>販売高</th><th>値引高</th><th>廃棄高</th><th>販売率</th><th>売変III率<br>（値引＋廃棄）÷仕入高</th><th>採用SKU率</th><th>判定</th><th>直近4週</th></tr></thead><tbody></tbody></table></div>
     </div>
   </section>
 
@@ -619,8 +619,8 @@ body{padding:24px 16px 48px}
       <h2>指標の見方</h2>
       <dl class="ac-dl">
         <dt>荒利率</dt><dd>荒利益高 ÷ 販売高。店の利益の残り方を、売上の大きさに関係なく比べられます。</dd>
-        <dt>ロス額</dt><dd>値引高 ＋ 廃棄高。売り切れずに値引きした分と、捨てた分の合計です。</dd>
-        <dt>ロス率</dt><dd>ロス額 ÷ 販売高。売上の大きさが違う店どうしで、ロス額を比べるための率です。</dd>
+        <dt>売変III高</dt><dd>値引高 ＋ 廃棄高。売り切れずに値引きした分と、捨てた分の合計です。</dd>
+        <dt>売変III率</dt><dd>売変III高 ÷ 仕入高（販売高＋値引高＋廃棄高）。売上の大きさが違う店どうしで、売変III高を比べるための率です。</dd>
         <dt>販売率</dt><dd>販売高 ÷（販売高 ＋ 廃棄高 ＋ 値引高）。レポートの販売率と同じ式で、並べた量のうち売れた割合です。</dd>
         <dt>値引率</dt><dd>値引高 ÷ 販売高。</dd>
         <dt>廃棄率</dt><dd>廃棄高 ÷ 販売高。低いほど、捨てずに売れています。</dd>
@@ -635,7 +635,7 @@ body{padding:24px 16px 48px}
       <h2>9月の所見</h2>
       <p class="ac-note">9月4週分（9/8〜10/4）の週次レポートと、9月の月次検証レポートから読み取ったことです。数字は各タブで確認できます。</p>
       <ul class="ac-list">
-        <li><b>荒利の差を説明しているのは、品揃えより売り切りです。</b>ロス率の低い店ほど荒利率が高く、5店の順位は完全に一致しました。</li>
+        <li><b>荒利の差を説明しているのは、品揃えより売り切りです。</b>売変III率の低い店ほど荒利率が高く、5店の順位は完全に一致しました。</li>
         <li><b>品揃えを推奨どおりにするだけでは荒利は決まりません。</b>豊津中と元町一はどちらも採用SKUがほぼ100%ですが、荒利率は2位と最下位に分かれました。</li>
         <li><b>荒利率の高い店は機会ロスが多めです。</b>売り逃しをある程度許して、値引と廃棄を抑えた店に利益が残っています。</li>
         <li><b>品揃えの影響はカテゴリ単位では出ています。</b>推奨より多く並べた週に廃棄が増えたカテゴリ（青山三の弁当、上新田のおにぎりなど）と、絞りすぎて売上が落ちたカテゴリ（朝日町のカットフルーツ）があります。</li>
@@ -661,10 +661,10 @@ body{padding:24px 16px 48px}
 dash.calc('store_week', {
   inputs: ['weekly_total'],
   title: '店舗別の率（週）',
-  description: 'ロス額（値引高＋廃棄高）、販売率（販売高÷（販売高＋廃棄高＋値引高）、レポートと同じ式）、値引率・ロス率・荒利率（販売高で割った値）。',
+  description: '売変III高（値引高＋廃棄高）、販売率（販売高÷（販売高＋廃棄高＋値引高）、レポートと同じ式）、値引率・廃棄率・荒利率（販売高で割った値）、売変III率（売変III高÷仕入高。仕入高＝販売高＋値引高＋廃棄高）。',
   fn: (weekly_total) => weekly_total.map((r) => {
     const s = Number(r.sales), d = Number(r.discount), w = Number(r.waste), g = Number(r.gross_profit);
-    return { key: r.key, store: r.store, week_start: r.week_start, loss: d + w, sell_rate: s / (s + d + w), discount_rate: d / s, waste_rate: w / s, loss_rate: (d + w) / s, gp_rate: g / s };
+    return { key: r.key, store: r.store, week_start: r.week_start, loss: d + w, sell_rate: s / (s + d + w), discount_rate: d / s, waste_rate: w / s, loss_rate: (d + w) / (s + d + w), gp_rate: g / s };
   }),
 });
 dash.calc('week_sum', {
@@ -683,7 +683,7 @@ dash.calc('week_sum', {
     rows.forEach((o, i) => {
       o.gp_rate = o.gross_profit / o.sales;
       o.loss = o.discount + o.waste;
-      o.loss_rate = o.loss / o.sales;
+      o.loss_rate = o.loss / (o.sales + o.loss);
       o.sell_rate = o.sales / (o.sales + o.loss);
       const p = rows[i - 1];
       o.sales_wow = p ? o.sales / p.sales : null;
@@ -697,10 +697,10 @@ dash.calc('week_sum', {
 dash.calc('month_rates', {
   inputs: ['monthly_total'],
   title: '店舗別の率（月）',
-  description: 'ロス額（値引高＋廃棄高）、販売率（販売高÷（販売高＋廃棄高＋値引高）、レポートと同じ式）、値引率・ロス率・荒利率（販売高で割った値）。',
+  description: '売変III高（値引高＋廃棄高）、販売率（販売高÷（販売高＋廃棄高＋値引高）、レポートと同じ式）、値引率・廃棄率・荒利率（販売高で割った値）、売変III率（売変III高÷仕入高。仕入高＝販売高＋値引高＋廃棄高）。',
   fn: (monthly_total) => monthly_total.map((r) => {
     const s = Number(r.sales), d = Number(r.discount), w = Number(r.waste), g = Number(r.gross_profit);
-    return { key: r.key, store: r.store, month: r.month, loss: d + w, sell_rate: s / (s + d + w), discount_rate: d / s, waste_rate: w / s, loss_rate: (d + w) / s, gp_rate: g / s };
+    return { key: r.key, store: r.store, month: r.month, loss: d + w, sell_rate: s / (s + d + w), discount_rate: d / s, waste_rate: w / s, loss_rate: (d + w) / (s + d + w), gp_rate: g / s };
   }),
 });
 
@@ -734,18 +734,18 @@ dash.calc('gp_model', {
 dash.calc('opportunity', {
   inputs: ['monthly_total', 'gp_model'],
   title: '店舗ごとの伸びしろ',
-  description: '最新月のロス率を一番低い店にそろえた場合の荒利益高の増加。増加 = 差×販売高×（値引・廃棄の係数の平均）。',
+  description: '最新月の売変III率を一番低い店にそろえた場合の荒利益高の増加。増加 = （今の売変III高 − 一番低い店の売変III率にしたときの売変III高）×（値引・廃棄の係数の平均）。',
   fn: (monthly_total, gp_model) => {
     const m = gp_model[0], k = (m.gain_per_discount_yen + m.gain_per_waste_yen) / 2;
     const last = d3.max(monthly_total, (r) => r.month);
-    const rows = monthly_total.filter((r) => r.month === last).map((r) => ({ key: r.key, store: r.store, month: r.month, sales: +r.sales, discount: +r.discount, waste: +r.waste, loss_day: +r.discount + +r.waste, loss_rate: (+r.discount + +r.waste) / +r.sales }));
+    const rows = monthly_total.filter((r) => r.month === last).map((r) => ({ key: r.key, store: r.store, month: r.month, sales: +r.sales, discount: +r.discount, waste: +r.waste, loss_day: +r.discount + +r.waste, loss_rate: (+r.discount + +r.waste) / (+r.sales + +r.discount + +r.waste) }));
     const best = d3.min(rows, (r) => r.loss_rate);
-    return rows.map((r) => ({ ...r, gap_pt: (r.loss_rate - best) * 100, gain_day: (r.loss_rate - best) * r.sales * k, gain_30: (r.loss_rate - best) * r.sales * k * 30 }));
+    return rows.map((r) => ({ ...r, gap_pt: (r.loss_rate - best) * 100, gain_day: (r.loss_day - best / (1 - best) * r.sales) * k, gain_30: (r.loss_day - best / (1 - best) * r.sales) * k * 30 }));
   },
 });
 dash.calc('cat_opportunity', {
   inputs: ['monthly_category', 'gp_model'],
-  title: 'カテゴリ別のロス削減効果',
+  title: 'カテゴリ別の売変III削減効果',
   description: '最新月のカテゴリごとに、値引と廃棄をそれぞれ2割減らした場合の荒利益高の増加（係数×額×0.2）。',
   fn: (monthly_category, gp_model) => {
     const m = gp_model[0], last = d3.max(monthly_category, (r) => r.month);
@@ -905,12 +905,12 @@ function scatter(box, pts) {
   svg.selectAll('line.gy').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
   svg.selectAll('text.ty').data(y.ticks(5)).join('text').attr('x', m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text(d3.format('.0%'));
   svg.selectAll('text.tx').data(x.ticks(5)).join('text').attr('x', x).attr('y', H - m.b + 20).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text(d3.format('.0%'));
-  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('ロス率（値引＋廃棄）÷販売高');
+  svg.append('text').attr('x', (m.l + W - m.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('売変III率（値引＋廃棄）÷仕入高');
   svg.append('text').attr('transform', `translate(12,${(m.t + H - m.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('荒利率');
   const tip = makeTip(box), labels = [];
   pts.forEach((p) => {
     svg.append('circle').attr('cx', x(p.x)).attr('cy', y(p.y)).attr('r', 7).style('fill', p.color)
-      .call(hoverOn, () => { const s = box.clientWidth / W; tip.show(x(p.x) * s, y(p.y) * s, p.name, [[null, 'ロス率', fRate(p.x)], [null, '荒利率', fRate(p.y)]]); }, () => tip.hide());
+      .call(hoverOn, () => { const s = box.clientWidth / W; tip.show(x(p.x) * s, y(p.y) * s, p.name, [[null, '売変III率', fRate(p.x)], [null, '荒利率', fRate(p.y)]]); }, () => tip.hide());
     const right = x(p.x) < W - m.r - 70;
     labels.push(svg.append('text').attr('x', x(p.x) + (right ? 11 : -11)).attr('y', y(p.y) + 4).attr('text-anchor', right ? 'start' : 'end').attr('font-size', 12).style('fill', 'var(--color-fg)').text(p.name));
   });
@@ -983,7 +983,7 @@ function drawHeader() {
     `・荒利率 `, mk('week_sum', 'gp_rate', ww, fRate(w.gp_rate)), `。荒利率は${top.store}が最も高く（`,
     mk('store_week', 'gp_rate', `key=${encodeURIComponent(top.key)}`, fRate(top.gp_rate)), `）、${bot.store}が最も低い（`,
     mk('store_week', 'gp_rate', `key=${encodeURIComponent(bot.key)}`, fRate(bot.gp_rate)), `）。`,
-    same ? 'ロス率の低い順と荒利率の高い順が5店とも一致しています。' : 'ロス率の低い順と荒利率の高い順は一部入れ替わっています。'
+    same ? '売変III率の低い順と荒利率の高い順が5店とも一致しています。' : '売変III率の低い順と荒利率の高い順は一部入れ替わっています。'
   );
 }
 
@@ -1047,7 +1047,7 @@ function drawStoreReport(mine, endOf) {
   const cur = mine[i >= 0 ? i : mine.length - 1], pre = mine[(i >= 0 ? i : mine.length - 1) - 1];
   const sg = (v) => (Math.round(v) > 0 ? '▲+' : Math.round(v) < 0 ? '▼−' : '±') + fInt(Math.abs(Math.round(v)));
   const MET = [['販売高', (r) => +r.sales, 1, 'y'], ['荒利益高', (r) => +r.gross_profit, 1, 'y'], ['荒利率', (r) => r.gross_profit / r.sales, 1, 'p'],
-    ['ロス（値引＋廃棄）', (r) => +r.discount + +r.waste, -1, 'y'], ['値引高', (r) => +r.discount, -1, 'y'], ['廃棄高', (r) => +r.waste, -1, 'y'], ['廃棄率', (r) => r.waste / r.sales, -1, 'p']];
+    ['売変III（値引＋廃棄）', (r) => +r.discount + +r.waste, -1, 'y'], ['値引高', (r) => +r.discount, -1, 'y'], ['廃棄高', (r) => +r.waste, -1, 'y'], ['廃棄率', (r) => r.waste / r.sales, -1, 'p']];
   const fill = (table, a, b, la, lb) => {
     const hr = document.createElement('tr');
     ['', la, lb, '差'].forEach((h) => { const th = document.createElement('th'); th.textContent = h; hr.append(th); });
@@ -1237,8 +1237,8 @@ function drawMtd() {
   const order = ok('weekly_total') ? storeOrder(dash.data('weekly_total').data) : [...new Set(all.map((r) => r.store))];
   const mult = (r) => (isTot ? r.days : 1);
   const val = (r, f) => (f === 'loss' ? (+r.discount + +r.waste) : +r[f]) * mult(r);
-  // 大事な順：販売高 → 荒利益高 → 荒利率 → ロス（値引＋廃棄）→ 値引 → 廃棄
-  const M = [['sales', '販売高', 1], ['gross_profit', '荒利益高', 1], ['gp_rate', '荒利率', 1], ['loss', 'ロス額（値引＋廃棄）', -1], ['discount', '値引高', -1], ['waste', '廃棄高', -1], ['waste_rate', '廃棄率', -1]];
+  // 大事な順：販売高 → 荒利益高 → 荒利率 → 売変III（値引＋廃棄）→ 値引 → 廃棄
+  const M = [['sales', '販売高', 1], ['gross_profit', '荒利益高', 1], ['gp_rate', '荒利率', 1], ['loss', '売変III高（値引＋廃棄）', -1], ['discount', '値引高', -1], ['waste', '廃棄高', -1], ['waste_rate', '廃棄率', -1]];
   const dcls = (v, good) => (Math.round(v) === 0 ? '' : (v > 0) === (good > 0) ? 'ac-pos' : 'ac-neg');
   const sg = (v) => (Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : '±') + fInt(Math.abs(Math.round(v)));
   const head = (first) => {
@@ -1440,19 +1440,19 @@ function fitChart(box, pts, m, order) {
   const W = Math.max(280, box.clientWidth), H = 300, mg = { l: 52, r: 24, t: 14, b: 48 };
   const x = d3.scaleLinear([d3.min(pts, (p) => p.x) - 0.01, d3.max(pts, (p) => p.x) + 0.01], [mg.l, W - mg.r]).nice();
   const y = d3.scaleLinear([d3.min(pts, (p) => p.y) - 0.01, d3.max(pts, (p) => p.y) + 0.01], [H - mg.b, mg.t]).nice();
-  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'グラフ：店週ごとのロス率と荒利率、回帰式の線');
+  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', 'グラフ：店週ごとの売変III率と荒利率、回帰式の線');
   svg.selectAll(null).data(y.ticks(5)).join('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
   svg.selectAll(null).data(y.ticks(5)).join('text').attr('x', mg.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text(d3.format('.0%'));
   svg.selectAll(null).data(x.ticks(6)).join('text').attr('x', x).attr('y', H - mg.b + 20).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text(d3.format('.0%'));
-  svg.append('text').attr('x', (mg.l + W - mg.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('ロス率（値引＋廃棄）÷販売高');
+  svg.append('text').attr('x', (mg.l + W - mg.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('売変III率（値引＋廃棄）÷仕入高');
   svg.append('text').attr('transform', `translate(12,${(mg.t + H - mg.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('荒利率');
   // fitted line using the average loss coefficient
   const k = (m.coef_discount + m.coef_waste) / 2, [x0, x1] = x.domain();
-  svg.append('line').attr('x1', x(x0)).attr('x2', x(x1)).attr('y1', y(m.base_gp_rate + k * x0)).attr('y2', y(m.base_gp_rate + k * x1)).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4').attr('stroke-width', 1.5);
+  svg.append('path').attr('d', d3.line()(d3.range(0, 41).map((i) => { const v = x0 + (x1 - x0) * i / 40; return [x(v), y(m.base_gp_rate + k * v / (1 - v))]; }))).style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '5 4').attr('stroke-width', 1.5);
   const tip = makeTip(box);
   pts.forEach((p) => {
     svg.append('circle').attr('cx', x(p.x)).attr('cy', y(p.y)).attr('r', 5.5).style('fill', dash.colors[order.indexOf(p.store) % dash.colors.length]).attr('opacity', 0.9)
-      .call(hoverOn, () => { const s = box.clientWidth / W; tip.show(x(p.x) * s, y(p.y) * s, `${p.store} ${p.week}`, [[null, 'ロス率', fRate(p.x)], [null, '荒利率', fRate(p.y)]]); }, () => tip.hide());
+      .call(hoverOn, () => { const s = box.clientWidth / W; tip.show(x(p.x) * s, y(p.y) * s, `${p.store} ${p.week}`, [[null, '売変III率', fRate(p.x)], [null, '荒利率', fRate(p.y)]]); }, () => tip.hide());
   });
   const lg = svg.append('g').attr('transform', `translate(${W - mg.r - 8},${mg.t + 6})`);
   order.forEach((s, i) => {
@@ -1491,12 +1491,12 @@ function drawSim() {
       const box = document.createElement('div'); box.className = 'ac-store';
       const h = document.createElement('h3'); h.textContent = r.store;
       const meta = document.createElement('div'); meta.className = 'meta';
-      meta.textContent = `ロス率 ${fRate(r.loss_rate)}` + (r.loss_rate > best ? `（一番低い店より +${((r.loss_rate - best) * 100).toFixed(1)}pt）` : '（5店で一番低い）');
+      meta.textContent = `売変III率 ${fRate(r.loss_rate)}` + (r.loss_rate > best ? `（一番低い店より +${((r.loss_rate - best) * 100).toFixed(1)}pt）` : '（5店で一番低い）');
       const ol = document.createElement('ol');
       cats.filter((c) => c.store === r.store).sort((a, b) => b.loss - a.loss).slice(0, 3).forEach((c) => {
         const li = document.createElement('li');
         const g = document.createElement('b'); g.textContent = `+${fInt(Math.round(gainOf(c.discount, c.waste)))}／日`;
-        const sp = document.createElement('span'); sp.textContent = `（ロス ${fInt(c.loss)}／日 → ${Math.round(ratio * 10)}割減で）`;
+        const sp = document.createElement('span'); sp.textContent = `（売変III ${fInt(c.loss)}／日 → ${Math.round(ratio * 10)}割減で）`;
         li.append(`${c.category} `, g, ' ', sp); ol.append(li);
       });
       box.append(h, meta, ol); return box;
@@ -1520,11 +1520,11 @@ function drawSupport() {
   const sp = dash.data('support_period').data, ours = sp.filter((r) => r.our_store);
   const L = d3.sum(ours, (r) => r.loss_28d), SB = d3.sum(ours, (r) => r.support_baika_28d), BB = d3.sum(ours, (r) => r.support_B);
   const yen = (v) => `${fInt(Math.round(v))}円`;
-  el('sup-head').replaceChildren('5店で28日間に出たロスは ', (() => { const s = document.createElement('b'); s.textContent = yen(L); return s; })(), '。そのうち本部支援で戻ったのは ', (() => { const s = document.createElement('b'); s.textContent = `${yen(SB)}（${fRate(SB / L)}）`; return s; })(), `。残りの${fRate(1 - SB / L)}はお店の負担です。`);
+  el('sup-head').replaceChildren('5店で28日間に出た売変IIIは ', (() => { const s = document.createElement('b'); s.textContent = yen(L); return s; })(), '。そのうち本部支援で戻ったのは ', (() => { const s = document.createElement('b'); s.textContent = `${yen(SB)}（${fRate(SB / L)}）`; return s; })(), `。残りの${fRate(1 - SB / L)}はお店の負担です。`);
   const per = ours[0] && ours[0].period ? ours[0].period.split('〜') : null;
   const days = per ? Math.round((new Date(per[1]) - new Date(per[0])) / 864e5) + 1 : 28;
-  el('sup-table-title').textContent = per ? `店舗ごと：ロスと支援（${wkLabel(per[0], per[1])}、${days}日）` : '店舗ごと：ロスと支援';
-  el('sup-k1').textContent = yen(L); el('sup-k2').textContent = yen(SB); el('sup-k2s').textContent = `ロスの ${fRate(SB / L)}`; el('sup-k3').textContent = yen(BB); el('sup-k4').textContent = yen(L - SB);
+  el('sup-table-title').textContent = per ? `店舗ごと：売変IIIと支援（${wkLabel(per[0], per[1])}、${days}日）` : '店舗ごと：売変IIIと支援';
+  el('sup-k1').textContent = yen(L); el('sup-k2').textContent = yen(SB); el('sup-k2s').textContent = `売変IIIの ${fRate(SB / L)}`; el('sup-k3').textContent = yen(BB); el('sup-k4').textContent = yen(L - SB);
   const order = ok('weekly_total') ? storeOrder(dash.data('weekly_total').data) : [];
   document.querySelector('#sup-table tbody').replaceChildren(...ours.slice().sort((a, b) => b.cover_rate - a.cover_rate).map((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.key;
@@ -1539,7 +1539,7 @@ function drawSupport() {
   const stores = [...order.filter((s) => inSw.has(s)), ...[...inSw].filter((s) => !order.includes(s))];
   if (!supState.store || !stores.includes(supState.store)) supState.store = stores[0];
   el('sup-stores').replaceChildren(...stores.map((s) => { const b = document.createElement('button'); b.className = 'ac-chip'; b.type = 'button'; b.textContent = s; b.setAttribute('aria-pressed', String(s === supState.store)); b.addEventListener('click', () => { supState.store = s; draw(); }); return b; }));
-  el('sup-week-title').textContent = `${supState.store}　週ごとのロスと支援`;
+  el('sup-week-title').textContent = `${supState.store}　週ごとの売変IIIと支援`;
   const mine = sw.filter((r) => r.store === supState.store).sort((a, b) => a.week_start.localeCompare(b.week_start));
   const box = el('sup-chart'); box.replaceChildren();
   const W = Math.max(300, box.clientWidth), H = 300, m = { l: 56, r: 12, t: 12, b: 34 };
@@ -1555,7 +1555,7 @@ function drawSupport() {
     const g = svg.append('g');
     g.append('rect').attr('x', x(r.week_start)).attr('width', x.bandwidth()).attr('y', y(r.loss)).attr('height', y(0) - y(r.loss)).attr('rx', 3).style('fill', 'var(--cds-chart-muted)').attr('opacity', 0.55);
     g.append('rect').attr('x', x(r.week_start)).attr('width', x.bandwidth()).attr('y', y(r.support_baika)).attr('height', y(0) - y(r.support_baika)).attr('rx', 3).style('fill', col);
-    g.call(hoverOn, () => { const s = box.clientWidth / W; tip.show((x(r.week_start) + x.bandwidth()) * s, y(r.loss) * s, `${wkLabel(r.week_start, addDays(r.week_start, 6))}`, [[null, 'ロス', fInt(r.loss)], [col, '支援', fInt(r.support_baika)], [null, 'カバー率', r.loss ? fRate(r.support_baika / r.loss) : '—']]); }, () => tip.hide());
+    g.call(hoverOn, () => { const s = box.clientWidth / W; tip.show((x(r.week_start) + x.bandwidth()) * s, y(r.loss) * s, `${wkLabel(r.week_start, addDays(r.week_start, 6))}`, [[null, '売変III', fInt(r.loss)], [col, '支援', fInt(r.support_baika)], [null, 'カバー率', r.loss ? fRate(r.support_baika / r.loss) : '—']]); }, () => tip.hide());
   });
   document.querySelector('#sup-week-table tbody').replaceChildren(...mine.slice().reverse().map((r) => {
     const tr = document.createElement('tr'); tr.dataset.key = r.key;
@@ -1571,9 +1571,9 @@ const drvState = { store: null };
 function drvJudge(r) {
   const s = +r.sales, d = +r.discount, w = +r.waste;
   if (!(s > 0)) return null;
-  const sell = s / (s + d + w), lr = (d + w) / s, sku = r.sku_rate == null ? null : +r.sku_rate;
+  const sell = s / (s + d + w), lr = (d + w) / (s + d + w), sku = r.sku_rate == null ? null : +r.sku_rate;
   let k;
-  // 上げるのは「販売率90%超・採用SKU100%以下・ロス率（値引＋廃棄）÷販売高 8%以下」がそろったときだけ
+  // 上げるのは「販売率90%超・採用SKU100%以下・売変III率（値引＋廃棄）÷仕入高 8%以下」がそろったときだけ
   if (sell > DRV.sell) k = sku != null && sku > 100 ? 'over' : lr <= DRV.loss ? 'up' : 'hold';
   else if (sku == null) k = 'sku';
   else k = sku < 100 ? 'sku' : sku > 100 ? 'over' : 'down';
@@ -1606,7 +1606,7 @@ function drawDriver() {
       if (j) {
         const tag = document.createElement('span'); tag.className = 'ac-drv ' + j.k; tag.textContent = DRV_L[j.k][1];
         const rr = document.createElement('span'); rr.className = 'r'; rr.textContent = fRate(j.sell);
-        cell.append(tag, rr); cell.title = `${st} ${c}：販売率 ${fRate(j.sell)}・ロス率 ${fRate(j.lr)}・採用SKU ${j.sku == null ? '—' : j.sku + '%'}`;
+        cell.append(tag, rr); cell.title = `${st} ${c}：販売率 ${fRate(j.sell)}・売変III率 ${fRate(j.lr)}・採用SKU ${j.sku == null ? '—' : j.sku + '%'}`;
         cell.addEventListener('click', () => { drvState.store = st; draw(); el('drv-detail-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       } else cell.textContent = '—';
       tr.append(cell);
