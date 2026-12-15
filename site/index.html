@@ -106,6 +106,8 @@ body{padding:24px 16px 48px}
 .ac-tall th{position:sticky;top:0;background:var(--color-panel);z-index:1}
 .ac-th-btn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 .ac-neg{color:var(--color-bad)}
+.ac-table td.ac-loss{color:var(--color-bad);font-weight:700}
+.ac-head-row{display:flex;justify-content:space-between;align-items:center;gap:var(--cds-gap-md);flex-wrap:wrap}
 .ac-pos{color:var(--color-ok)}
 .ac-dot{display:inline-block;width:.6rem;height:.6rem;border-radius:50%;margin-right:.4rem;vertical-align:baseline}
 .ac-chips{display:flex;flex-wrap:wrap;gap:var(--cds-gap-xs)}
@@ -479,7 +481,7 @@ body{padding:24px 16px 48px}
     </div>
 
     <div class="ac-card" id="store-weeks">
-      <h2 id="store-weeks-title">週別の推移</h2>
+      <div class="ac-head-row"><h2 id="store-weeks-title">週別の推移</h2><button class="ac-btn" type="button" id="store-weeks-save">画像で保存</button></div>
       <p class="ac-note">各週の「前週」欄の値です。前年比が100%未満の数字は赤です。</p>
       <div class="ac-scroll">
         <table class="ac-table" id="store-week-table" data-source="weekly_total" data-row-key="key">
@@ -784,6 +786,38 @@ const fullName = (s) => { const d = dash.data('weekly_total'); const r = d.statu
 const state = { page: 'overview', week: null, store: null, catPeriod: null, catSort: { k: 'sales', d: -1 }, metric: 'gp_yoy', month: null };
 const el = (id) => document.getElementById(id);
 const td = (text, cls) => { const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; };
+
+async function saveTableImage(title, note, table, filename) {
+  const S = 2, pad = 24, fs = 13, rh = 30, font = '"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif';
+  const rows = [...table.querySelectorAll('tr')].map((tr) => [...tr.children].map((c) => ({
+    text: c.innerText.replace(/\s*\n\s*/g, ''), head: c.tagName === 'TH',
+    red: c.classList.contains('ac-neg') || c.classList.contains('ac-loss'),
+    bold: c.tagName === 'TH' || c.classList.contains('ac-loss') || Number(getComputedStyle(c).fontWeight) >= 600 || Number(getComputedStyle(tr).fontWeight) >= 600,
+  })));
+  const cv = document.createElement('canvas'), x = cv.getContext('2d');
+  const w = Array(rows[0].length).fill(0);
+  rows.forEach((r) => r.forEach((c, i) => { x.font = `${c.bold ? 700 : 400} ${fs}px ${font}`; w[i] = Math.max(w[i], x.measureText(c.text).width + 22); }));
+  const W = Math.max(w.reduce((a, b) => a + b, 0) + pad * 2, 480), H = pad + 70 + rows.length * rh + 34;
+  cv.width = W * S; cv.height = H * S; x.scale(S, S); x.textBaseline = 'middle';
+  x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#1f2d33'; x.font = `700 18px ${font}`; x.fillText(title, pad, pad + 10);
+  x.fillStyle = '#5f6b73'; x.font = `400 12px ${font}`; x.fillText(note, pad, pad + 38);
+  let y = pad + 62;
+  rows.forEach((r) => {
+    if (r[0].head) { x.fillStyle = '#eef2f3'; x.fillRect(pad, y, W - pad * 2, rh); }
+    let cx = pad;
+    r.forEach((c, i) => {
+      x.font = `${c.bold ? 700 : 400} ${fs}px ${font}`; x.fillStyle = c.red ? '#c62828' : c.head ? '#4a5860' : '#1f2d33';
+      x.textAlign = i === 0 ? 'left' : 'right'; x.fillText(c.text, i === 0 ? cx + 8 : cx + w[i] - 8, y + rh / 2); cx += w[i];
+    });
+    y += rh; x.strokeStyle = '#e1e6e8'; x.lineWidth = 1; x.beginPath(); x.moveTo(pad, y + 0.5); x.lineTo(W - pad, y + 0.5); x.stroke();
+  });
+  x.textAlign = 'right'; x.fillStyle = '#134e5e'; x.font = `700 11px ${font}`; x.fillText('Made by Biswash', W - pad, H - 16);
+  const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+  const file = new File([blob], filename, { type: 'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
 const yoyCls = (v) => (v != null && v !== '' && Number(v) < 100 ? 'ac-neg' : '');
 const ok = (...ids) => ids.every((i) => dash.data(i).status === 'ok');
 const failLine = (box) => { box.replaceChildren(); const d = document.createElement('div'); d.className = 'ac-fail'; d.textContent = 'データを読み込めませんでした'; box.append(d); };
@@ -1016,7 +1050,7 @@ function drawOverview() {
     tb.replaceChildren(...rows.map((r, ri) => {
       const q = rates.get(r.key), tr = document.createElement('tr'); tr.dataset.key = r.key;
       const c0 = document.createElement('td'); const rk = document.createElement('span'); rk.className = 'ac-rank'; rk.textContent = String(ri + 1); rk.setAttribute('aria-label', `${ri + 1}位`); const dot = document.createElement('span'); dot.className = 'ac-dot'; dot.style.background = colors[order.indexOf(r.store) % colors.length]; c0.append(rk, dot, document.createTextNode(r.store)); c0.title = fullName(r.store);
-      tr.append(c0, td(fInt(r.sales)), td(fYoy(r.sales_yoy), yoyCls(r.sales_yoy)), td(fInt(r.discount)), td(fRate(q.discount_rate)), td(fInt(r.waste)), td(fRate(q.waste_rate)), td(fInt(q.loss)), td(fRate(q.loss_rate)), td(fSell(q.sell_rate)),
+      tr.append(c0, td(fInt(r.sales)), td(fYoy(r.sales_yoy), yoyCls(r.sales_yoy)), td(fInt(r.discount)), td(fRate(q.discount_rate)), td(fInt(r.waste)), td(fRate(q.waste_rate)), td(fInt(q.loss), 'ac-loss'), td(fRate(q.loss_rate), 'ac-loss'), td(fSell(q.sell_rate)),
         td(fInt(r.gross_profit)), td(fYoy(r.gp_yoy), yoyCls(r.gp_yoy)), (() => { const c = td(fRate(q.gp_rate)); c.style.fontWeight = '600'; const bar = document.createElement('span'); bar.className = 'ac-inbar ac-hide-sm'; bar.style.width = `${Math.max(4, (q.gp_rate / gpMax) * 48)}px`; c.append(bar); return c; })(), td(fYoy(r.discount_sku_match), 'ac-hide-sm'));
       return tr;
     }));
@@ -1113,13 +1147,15 @@ function drawStore() {
     b.addEventListener('click', () => { state.store = s; draw(); }); return b;
   }));
   el('store-weeks-title').textContent = `${state.store}　週別の推移`;
+  const sv = el('store-weeks-save');
+  if (sv && !sv.dataset.on) { sv.dataset.on = '1'; sv.addEventListener('click', () => saveTableImage(el('store-weeks-title').textContent, '各週の「前週」欄の値（1日あたり）。赤＝前年比100%未満、売変III＝値引＋廃棄。', el('store-week-table'), `${state.store}_週別の推移.png`)); }
   const rates = new Map(dash.data('store_week').data.map((r) => [r.key, r]));
   const mine = wt.filter((r) => r.store === state.store).sort((a, b) => a.week_start.localeCompare(b.week_start));
   document.querySelector('#store-week-table tbody').replaceChildren(...mine.map((r) => {
     const q = rates.get(r.key), tr = document.createElement('tr'); tr.dataset.key = r.key;
     if (r.week_start === state.week) tr.style.fontWeight = '600';
     tr.append(td(wkLabel(r.week_start, r.week_end)), td(fInt(r.sales)), td(fYoy(r.sales_yoy), yoyCls(r.sales_yoy)), td(fYoy(r.sales_wow)), td(fInt(r.discount)), td(fRate(q.discount_rate)),
-      td(fInt(r.waste)), td(fRate(q.waste_rate)), td(fYoy(r.waste_yoy)), td(fInt(q.loss)), td(fRate(q.loss_rate)), td(fSell(q.sell_rate)), td(fInt(r.gross_profit)), td(fYoy(r.gp_yoy), yoyCls(r.gp_yoy)), td(fRate(q.gp_rate)));
+      td(fInt(r.waste)), td(fRate(q.waste_rate)), td(fYoy(r.waste_yoy)), td(fInt(q.loss), 'ac-loss'), td(fRate(q.loss_rate), 'ac-loss'), td(fSell(q.sell_rate)), td(fInt(r.gross_profit)), td(fYoy(r.gp_yoy), yoyCls(r.gp_yoy)), td(fRate(q.gp_rate)));
     return tr;
   }));
   // yoy chart
@@ -1316,7 +1352,7 @@ function drawMonth() {
     document.querySelector('#month-table tbody').replaceChildren(...rows.map((r) => {
       const q = rates.get(r.key), tr = document.createElement('tr'); tr.dataset.key = r.key;
       const c0 = td(r.store); c0.title = r.store_name || r.store;
-      tr.append(c0, td(rowMonthLabel(r)), td(fInt(r.sales)), td(fYoy(r.sales_yoy), yoyCls(r.sales_yoy)), td(fInt(r.discount)), td(fRate(q.discount_rate)), td(fInt(r.waste)), td(fRate(q.waste_rate)), td(fInt(q.loss)), td(fRate(q.loss_rate)), td(fSell(q.sell_rate)),
+      tr.append(c0, td(rowMonthLabel(r)), td(fInt(r.sales)), td(fYoy(r.sales_yoy), yoyCls(r.sales_yoy)), td(fInt(r.discount)), td(fRate(q.discount_rate)), td(fInt(r.waste)), td(fRate(q.waste_rate)), td(fInt(q.loss), 'ac-loss'), td(fRate(q.loss_rate), 'ac-loss'), td(fSell(q.sell_rate)),
         td(fInt(r.gross_profit)), td(fYoy(r.gp_yoy), yoyCls(r.gp_yoy)), (() => { const c = td(fRate(q.gp_rate)); c.style.fontWeight = '600'; return c; })());
       if (prevM) { const pq = prevOf.get(r.store), dlt = pq ? q.gp_rate - pq.gp_rate : null; tr.append(td(dlt == null ? '—' : fPtX(dlt), dlt == null ? '' : dlt < 0 ? 'ac-neg' : 'ac-pos')); }
       return tr;
