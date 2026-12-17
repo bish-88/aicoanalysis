@@ -579,6 +579,7 @@ body{padding:24px 16px 48px}
     <div class="ac-card" id="month-trend-card">
       <h2>月次検証レポートの前年比推移</h2>
       <p class="ac-note">月次検証レポート下部のグラフの値です。点線が比較店（支店平均）。</p>
+      <p class="ac-note" id="month-trend-note"></p>
       <div class="ac-chips" id="month-metric" role="group" aria-label="指標"></div>
       <div class="ac-chart" id="month-trend" data-source="monthly_trend"></div>
     </div>
@@ -1394,12 +1395,24 @@ function drawMonth() {
   const tr = dash.data('monthly_trend').data;
   const weeklyOrder = ok('weekly_total') ? storeOrder(dash.data('weekly_total').data) : [];
   const stores = [...new Set(tr.map((r) => r.store))];
-  const xs = [...new Set(tr.map((r) => r.month))].sort();
+  // 月次検証レポートがない月は、AI.CO週次レポートのいちばん新しい当月欄（monthly_total）で足す
+  const trMonths = new Set(tr.map((r) => r.month));
+  const add = ok('monthly_total') ? dash.data('monthly_total').data.filter((r) => !trMonths.has(r.month)) : [];
+  const xs = [...new Set([...tr.map((r) => r.month), ...add.map((r) => r.month)])].sort();
+  const addMonths = [...new Set(add.map((r) => r.month))].sort();
+  const endOfM = new Map(add.map((r) => [r.month, r.period_end || null]));
+  const partialM = (m) => { const e = endOfM.get(m); return e && +e.slice(8) < new Date(+e.slice(0, 4), +e.slice(5, 7), 0).getDate() ? e : null; };
+  const mLab = (k) => `${+k.split('-')[1]}月` + (partialM(k) ? `（${+partialM(k).slice(5, 7)}/${+partialM(k).slice(8)}まで）` : '');
+  const okV = (v) => (v == null || !Number.isFinite(+v) || +v < 0 || +v > 300 ? null : +v);
+  el('month-trend-note').textContent = addMonths.length ? `${addMonths.map(mLab).join('・')}は月次検証レポートがまだないため、AI.CO週次レポートのいちばん新しい当月欄（AI.COカテゴリの合計）の値です。比較店の値はありません。` : '';
+  const allStores = [...new Set([...stores, ...add.map((r) => r.store)])];
   lineChart(box, {
-    xs, xLabel: (k) => `${+k.split('-')[1]}月`, ref: 100, fmt: (v) => (v == null ? '—' : `${Math.round(v)}%`),
-    series: stores.map((s) => {
+    xs, xLabel: mLab, xShort: (k) => `${+k.split('-')[1]}月`, ref: 100, fmt: (v) => (v == null ? '—' : `${Math.round(v)}%`),
+    series: allStores.map((s) => {
       const isComp = !weeklyOrder.includes(s);
-      return { name: isComp ? '比較店' : s, dash: isComp, color: isComp ? 'var(--color-fg-muted)' : dash.colors[weeklyOrder.indexOf(s) % dash.colors.length], values: new Map(tr.filter((r) => r.store === s).map((r) => [r.month, Number(r[state.metric])])) };
+      const vals = new Map(tr.filter((r) => r.store === s).map((r) => [r.month, Number(r[state.metric])]));
+      add.filter((r) => r.store === s).forEach((r) => vals.set(r.month, okV(r[state.metric])));
+      return { name: isComp ? '比較店' : s, dash: isComp, color: isComp ? 'var(--color-fg-muted)' : dash.colors[weeklyOrder.indexOf(s) % dash.colors.length], values: vals };
     }),
   });
 }
