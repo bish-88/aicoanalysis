@@ -508,8 +508,8 @@ body{padding:24px 16px 48px}
     </div>
 
     <div class="ac-card" id="store-yoy-card">
-      <h2>販売前年比と荒利前年比</h2>
-      <p class="ac-note">2本の線の間が開くほど、売上に対して利益が残っていません。</p>
+      <div class="ac-head-row"><h2>販売前年比と荒利前年比</h2><div class="ac-chips" id="store-yoy-mode" role="group" aria-label="期間の単位"><button class="ac-chip" type="button" data-m="week" aria-pressed="true">週別</button><button class="ac-chip" type="button" data-m="month" aria-pressed="false">月別</button></div></div>
+      <p class="ac-note">2本の線の間が開くほど、売上に対して利益が残っていません。<span id="store-yoy-note"></span></p>
       <div class="ac-chart" id="store-yoy" data-source="weekly_total"></div>
     </div>
 
@@ -983,6 +983,7 @@ tabs.forEach((b, i) => {
   });
 });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== state.page && tabs.some((b) => b.dataset.page === h)) setPage(h); });
+el('store-yoy-mode').addEventListener('click', (e) => { const b = e.target.closest('button[data-m]'); if (!b) return; state.yoyMode = b.dataset.m; draw(); });
 el('week-pick').addEventListener('change', (e) => { state.week = e.target.value; state.catPeriod = null; draw(); });
 
 function weeksSorted() {
@@ -1158,8 +1159,31 @@ function drawStore() {
       td(fInt(r.waste)), td(fRate(q.waste_rate)), td(fYoy(r.waste_yoy)), td(fInt(q.loss), 'ac-loss'), td(fRate(q.loss_rate), 'ac-loss'), td(fSell(q.sell_rate)), td(fInt(r.gross_profit)), td(fYoy(r.gp_yoy), yoyCls(r.gp_yoy)), td(fRate(q.gp_rate)));
     return tr;
   }));
-  // yoy chart
+  // yoy chart（週別・月別を切り替え）
   const endOf = new Map(wt.map((r) => [r.week_start, r.week_end]));
+  const yoyMonth = state.yoyMode === 'month';
+  el('store-yoy-mode').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === (yoyMonth ? 'month' : 'week'))));
+  if (yoyMonth) {
+    // 4〜8月は月次推移、9月以降はレポートの当月欄（月計）。今月は途中までの累計
+    const byM = new Map();
+    if (ok('monthly_trend')) dash.data('monthly_trend').data.filter((r) => r.store === state.store).forEach((r) => byM.set(r.month, { s: r.sales_yoy, g: r.gp_yoy, end: null }));
+    if (ok('monthly_total')) dash.data('monthly_total').data.filter((r) => r.store === state.store).forEach((r) => byM.set(r.month, { s: r.sales_yoy, g: r.gp_yoy, end: r.period_end || null }));
+    const ms = [...byM.keys()].sort();
+    const okV = (v) => (v == null || !Number.isFinite(+v) || +v < 0 || +v > 300 ? null : +v);
+    const odd = ms.filter((m) => byM.get(m).g != null && okV(byM.get(m).g) == null).map((m) => `${+m.slice(5)}月の荒利前年比 ${Math.round(byM.get(m).g)}%`);
+    const last = ms[ms.length - 1], lastEnd = last && byM.get(last).end;
+    const partial = lastEnd && +lastEnd.slice(8) < new Date(+lastEnd.slice(0, 4), +lastEnd.slice(5, 7), 0).getDate();
+    const mLab = (m) => `${+m.slice(5)}月` + (m === last && partial ? `（${+lastEnd.slice(5, 7)}/${+lastEnd.slice(8)}まで）` : '');
+    el('store-yoy-note').textContent = (partial ? ` 月別：${mLab(last)}は途中までの累計です。` : ' 月別：レポートの当月欄（月計）。') + (odd.length ? ` ${odd.join('・')}は前年の値がマイナスなどで極端なため、線から外しています。` : '');
+    lineChart(el('store-yoy'), {
+      xs: ms, xLabel: mLab, xShort: (m) => `${+m.slice(5)}月`, ref: 100, fmt: (v) => (v == null ? '—' : `${Math.round(v)}%`),
+      series: [
+        { name: '販売前年比', color: 'var(--cds-chart-muted)', values: new Map(ms.map((m) => [m, okV(byM.get(m).s)])) },
+        { name: '荒利前年比', color: dash.colors[order.indexOf(state.store) % dash.colors.length], emph: true, values: new Map(ms.map((m) => [m, okV(byM.get(m).g)])) },
+      ],
+    });
+  } else {
+  el('store-yoy-note').textContent = '';
   lineChart(el('store-yoy'), {
     xs: mine.map((r) => r.week_start), xLabel: (k) => wkLabel(k, endOf.get(k)), xShort: wkShort, ref: 100, fmt: (v) => (v == null ? '—' : `${Math.round(v)}%`),
     series: [
@@ -1167,6 +1191,7 @@ function drawStore() {
       { name: '荒利前年比', color: dash.colors[order.indexOf(state.store) % dash.colors.length], emph: true, values: new Map(mine.map((r) => [r.week_start, Number(r.gp_yoy)])) },
     ],
   });
+  }
   drawStoreReport(mine, endOf);
   drawCategory(mine, endOf);
   drawHeat(mine, endOf);
