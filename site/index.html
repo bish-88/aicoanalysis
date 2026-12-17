@@ -225,108 +225,6 @@ body{padding:24px 16px 48px}
   .ac-card{padding:var(--cds-pad-md)}
   .ac-big{font-size:20px}
 }
-/* ---------- 店舗別（分析） ---------- */
-:root{--ax-navy:#1b3a6b;--ax-navy-bg:#e8eef7;--ax-warn:#c25e00;--ax-warn-bg:#fff1e0;--ax-good-bg:#e6f4ea;--ax-bad-bg:#fdecec}
-@media (prefers-color-scheme:dark){:root{--ax-navy:#8fb3ea;--ax-navy-bg:#1d2a3d;--ax-warn:#ffa94d;--ax-warn-bg:#3a2a17;--ax-good-bg:#173323;--ax-bad-bg:#3a1c1c}}
-.ac-tab[aria-selected="true"]{color:var(--ax-navy);box-shadow:inset 0 -2px 0 var(--ax-navy)}
-.ac-chip[aria-pressed="true"]{background:var(--ax-navy);border-color:var(--ax-navy);color:#fff}
-#store .ac-card h2{color:var(--ax-navy)}
-.sx-bar{position:sticky;top:var(--sx-top,0px);z-index:9;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;background:color-mix(in srgb, var(--color-panel) 94%, transparent);backdrop-filter:blur(6px);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);box-shadow:0 2px 8px color-mix(in srgb, var(--color-fg) 6%, transparent)}
-.sx-pick{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
-.sx-pick select{font:inherit;font-size:var(--cds-font-size-body);font-weight:600;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:8px;padding:6px 8px;max-width:15rem;min-height:36px}
-.sx-period{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);flex:1 1 16rem}
-.sx-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.sx-kpi{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.sx-kpi.loss{border-color:color-mix(in srgb, var(--color-bad) 45%, var(--color-border-line))}
-.sx-kpi.loss .sx-kpi-v{color:var(--color-bad);font-weight:700}
-.sx-kpi.na .sx-kpi-v{color:var(--color-fg-muted)}
-.sx-kpi-l{font-size:12px;color:var(--color-fg-muted)}
-.sx-kpi-v{font-size:24px;font-weight:600;line-height:1.25;color:var(--color-fg);font-variant-numeric:tabular-nums}
-.sx-kpi-s{font-size:11.5px;color:var(--color-fg-muted);display:flex;flex-wrap:wrap;gap:2px 6px;min-height:1.5em}
-.sx-kpi-s .good,.sx-delta.good{color:var(--color-ok);font-weight:600}.sx-kpi-s .bad,.sx-delta.bad{color:var(--color-bad);font-weight:600}.sx-kpi-s .muted{color:var(--color-fg-muted)}
-.sx-kpi-sp{height:34px;margin-top:4px}
-.sx-na{font-size:11px;color:var(--color-fg-muted)}
-.sx-card{gap:10px}
-.sx-btns{display:flex;gap:6px;flex-wrap:wrap}
-.sx-btns .ac-btn{background:var(--ax-navy);border-color:var(--ax-navy);color:#fff;font-weight:600}
-.sx-issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.sx-issue{border:1px solid var(--color-border-line);border-left:4px solid var(--ax-navy);border-radius:8px;background:var(--color-panel)}
-.sx-issue.high{border-left-color:var(--color-bad)}.sx-issue.mid{border-left-color:var(--ax-warn)}
-.sx-issue summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px;padding:10px 12px;cursor:pointer;list-style:none;line-height:1.6}
-.sx-issue summary::-webkit-details-marker{display:none}
-.sx-issue summary::after{content:"▾";margin-left:auto;color:var(--color-fg-muted)}
-.sx-issue details[open] summary::after{content:"▴"}
-.sx-issue-t{flex:1 1 16rem;font-size:14px}
-.sx-issue details > :not(summary){margin:0 12px 10px}
-.sx-no{display:inline-grid;place-items:center;min-width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ax-navy);color:#fff;font-size:12px;font-weight:700}
-.sx-dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;font-size:13px;line-height:1.6;background:color-mix(in srgb, var(--color-fg) 3%, transparent);border-radius:6px;padding:8px 10px}
-.sx-dl dt{color:var(--color-fg-muted)}.sx-dl dd{margin:0;min-width:0}
-.sx-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;line-height:1.6}
-.sx-tag.bad{background:var(--ax-bad-bg);color:var(--color-bad)}.sx-tag.good{background:var(--ax-good-bg);color:var(--color-ok)}
-.sx-tag.warn{background:var(--ax-warn-bg);color:var(--ax-warn)}.sx-tag.navy{background:var(--ax-navy-bg);color:var(--ax-navy)}
-.sx-tag.muted{background:color-mix(in srgb, var(--color-fg) 6%, transparent);color:var(--color-fg-muted)}
-.sx-tags{display:flex;flex-wrap:wrap;gap:6px}
-.sx-cat{font:inherit;font-weight:600;color:var(--ax-navy);background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--ax-navy) 35%, transparent);text-underline-offset:3px}
-.sx-cat:focus-visible{outline:2px solid var(--ax-navy);outline-offset:2px;border-radius:3px}
-.sx-issue .sx-cat{margin-top:6px;font-size:13px}
-.sx-chart{min-height:0}
-.sx-h3{margin:6px 0 0;font-size:14px;font-weight:600;color:var(--color-fg)}
-.sx-more{border-top:1px solid var(--color-border-line);padding-top:8px}
-.sx-more summary{cursor:pointer;font-size:13px;color:var(--ax-navy);font-weight:600}
-.sx-more[open] summary{margin-bottom:8px}
-.sx-warn-t{color:var(--ax-warn);font-weight:600}
-tr.sx-odd td{background:var(--ax-warn-bg)}
-.sx-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.sx-rank-row{display:grid;grid-template-columns:1.6rem minmax(0,1fr) auto;grid-template-rows:auto 6px;align-items:center;gap:2px 8px;font-size:13px}
-.sx-rank-row .sx-no{background:color-mix(in srgb, var(--color-fg) 10%, transparent);color:var(--color-fg)}
-.sx-rank-v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sx-rank-bar{grid-column:2 / 4;height:6px;border-radius:3px;background:var(--color-bad);opacity:.7}
-.sx-ords,.sx-trs,.sx-gaps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.sx-ord,.sx-tr{border:1px solid var(--color-border-line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
-.sx-ord-h,.sx-tr-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.sx-ord-n{font-size:12px;color:var(--color-fg-muted);line-height:1.6}
-.sx-ord-w{font-size:13px;line-height:1.6}
-.sx-tr-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12.5px}
-.sx-tr-k{min-width:3em;color:var(--color-fg-muted)}
-.sx-tr-v{color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
-.sx-clss{display:flex;flex-direction:column;gap:6px}
-.sx-cls{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;font-size:13px;line-height:1.6}
-.sx-gap{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:13px;border-bottom:1px solid var(--color-border-line);padding-bottom:6px}
-.sx-gap-v{font-weight:600;font-variant-numeric:tabular-nums}.sx-gap-s{color:var(--color-fg-muted);font-size:12px;flex-basis:100%}
-.sx-heat th.me,.sx-heat td.me{outline:2px solid var(--ax-navy);outline-offset:-2px}
-.sx-heat td.area{font-weight:600}
-.sx-heat td.small{color:var(--color-fg-muted)}
-.sx-settings{display:flex;flex-direction:column;gap:8px}
-.sx-set{display:grid;grid-template-columns:minmax(0,1fr) 6rem auto;align-items:center;gap:2px 8px;font-size:13px}
-.sx-set input{font:inherit;font-size:14px;width:100%;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:6px;background:var(--color-panel);color:var(--color-fg);text-align:right}
-.sx-set-u{color:var(--color-fg-muted);font-size:12px}
-.sx-set-h{grid-column:1 / -1;color:var(--color-fg-muted);font-size:11.5px}
-.sx-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.sx-cat-m{border:1px solid var(--color-border-line);border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.sx-cat-v{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
-.sx-cat-sp{height:56px}
-#sx-cat-table tr.cur td{font-weight:700;background:var(--ax-navy-bg)}
-.sx-sup-w{margin:0;font-weight:600;font-size:13px}
-.sx-sup-t{max-width:34rem}.sx-sup-t td{font-size:13px}
-.sx-sim{background:var(--ax-navy-bg);border-radius:8px;padding:10px 12px;font-size:13.5px;line-height:1.7}
-.sx-sim h3{margin:0 0 4px;font-size:14px;color:var(--ax-navy)}.sx-sim p{margin:0 0 4px}
-.sx-sup-chart{position:relative}
-.sx-detail > summary{list-style:revert}
-@media (max-width:900px){.sx-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.sx-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){
-  .sx-bar{top:0;margin-inline:-4px;padding:8px}
-  .sx-pick{flex:1 1 40%}.sx-pick select{max-width:none;width:100%}
-  .sx-period{flex-basis:100%;font-size:11px}
-  .sx-kpi{padding:10px}.sx-kpi-v{font-size:20px}
-  .sx-dl{grid-template-columns:1fr}.sx-dl dt{font-weight:600;color:var(--color-fg)}
-  .sx-set{grid-template-columns:minmax(0,1fr) 5rem auto}
-}
-
-.sx-heat td.h,.sx-heat th{text-align:center}.sx-heat td:first-child,.sx-heat th:first-child{text-align:left}
-.ac-drv.inc{background:var(--ac-good-bg);color:var(--color-ok)}.ac-drv.dec{background:var(--ac-bad-bg);color:var(--color-bad)}
-.ac-drv.keep,.ac-drv.hold{background:var(--ac-tint);color:var(--color-fg-muted)}
-.ac-drv.under,.ac-drv.disc{background:color-mix(in srgb, #e67700 16%, transparent);color:color-mix(in srgb, #e67700 75%, var(--color-fg))}
-.ac-drv-hist .inc{color:var(--color-ok)}.ac-drv-hist .dec{color:var(--color-bad)}.ac-drv-hist .under,.ac-drv-hist .disc{color:#e67700}.ac-drv-hist .keep,.ac-drv-hist .hold{color:var(--color-fg-muted)}
 </style>
 
 <form class="ac-lock" id="lock" autocomplete="off">
@@ -554,89 +452,7 @@ tr.sx-odd td{background:var(--ax-warn-bg)}
 
   <!-- 店舗別 -->
   <section class="ac-page" id="store" role="tabpanel" aria-labelledby="tab-store" hidden>
-    <div class="sx-bar" id="sx-bar" role="group" aria-label="店舗と週の選択">
-      <label class="sx-pick">店舗<select id="sx-store"></select></label>
-      <label class="sx-pick">週<select id="sx-week"></select></label>
-      <span class="sx-period" id="sx-period"></span>
-    </div>
-    <div class="ac-chips" id="store-chips" role="group" aria-label="店舗" hidden></div>
-
-    <div class="sx-kpis" id="sx-kpis" aria-label="今週の主要な数字"></div>
-
-    <div class="ac-card sx-card sx-focus" id="sx-focus">
-      <div class="ac-head-row">
-        <h2>今週の重点改善事項・今週やること</h2>
-        <div class="sx-btns"><button class="ac-btn" type="button" id="sx-copy">LINE用にコピー</button><button class="ac-btn" type="button" id="sx-img">画像で保存</button></div>
-      </div>
-      <p class="ac-note" id="sx-focus-head"></p>
-      <ol class="sx-issues" id="sx-focus-list"></ol>
-      <p class="ac-note">各項目を押すと、問題点・根拠の数値・推奨アクション・翌週に確認する数字が出ます。原因はデータからの推定で、断定ではありません。</p>
-    </div>
-
-    <div class="ac-card sx-card" id="sx-cat-detail" hidden>
-      <div class="ac-head-row"><h2 id="sx-cat-title">カテゴリの推移</h2><button class="ac-btn" type="button" id="sx-cat-close">閉じる</button></div>
-      <div class="sx-cat-grid" id="sx-cat-grid"></div>
-      <details class="sx-more"><summary>週ごとの数値</summary>
-        <div class="ac-scroll"><table class="ac-table" id="sx-cat-table"><thead></thead><tbody></tbody></table></div>
-      </details>
-    </div>
-
-    <div class="ac-card sx-card" id="sx-factor">
-      <h2>荒利益の増減（カテゴリ別・前週との差）</h2>
-      <p class="ac-note" id="sx-factor-note"></p>
-      <div class="ac-chart sx-chart" id="sx-factor-chart"></div>
-      <p class="ac-note">棒は荒利益高の前週との差（円／日）。⚠＝販売は増えたのに荒利益が減ったカテゴリ。棒を押すと販売・値引・廃棄の差が出ます。</p>
-      <details class="sx-more"><summary>カテゴリ別の差（荒利益・販売・廃棄・値引）</summary>
-        <div class="ac-scroll"><table class="ac-table" id="sx-factor-table"><thead><tr><th>カテゴリ</th><th>荒利益高</th><th>販売高</th><th>廃棄高</th><th>値引高</th></tr></thead><tbody></tbody></table></div>
-      </details>
-    </div>
-
-    <div class="ac-card sx-card" id="sx-waste">
-      <h2>廃棄の重点分析</h2>
-      <div class="ac-chips" id="sx-waste-mode" role="group" aria-label="切り口"></div>
-      <p class="ac-note" id="sx-waste-note"></p>
-      <ol class="sx-rank" id="sx-waste-list"></ol>
-      <h3 class="sx-h3">パレート図（どこを減らすと効くか）</h3>
-      <p class="ac-note" id="sx-pareto-note"></p>
-      <div class="ac-chart sx-chart" id="sx-pareto"></div>
-    </div>
-
-    <div class="ac-card sx-card" id="sx-order">
-      <h2>発注改善アクション</h2>
-      <p class="ac-note">売変III率・廃棄高・採用SKU率・値引一致率・直近の販売推移・機会ロス（データがある週だけ）を組み合わせて判定します。販売率は「100%−売変III率」で同じ情報なので、二重に数えないよう判定には売変III率だけを使います。売れ残りが少ないだけでは発注増とは言えないため、機会ロスのデータがない週は「欠品の確認が必要」と表示します。</p>
-      <div class="sx-tags" id="sx-order-sum"></div>
-      <ul class="sx-ords" id="sx-order-list"></ul>
-      <details class="sx-more"><summary id="sx-order-rest-n">現状維持・判断保留</summary><ul class="sx-ords" id="sx-order-rest"></ul></details>
-      <details class="sx-more" id="sx-settings"><summary>判定基準の設定（この端末に保存）</summary><div class="sx-settings" id="sx-settings-form"></div></details>
-    </div>
-
-    <div class="ac-card sx-card" id="sx-trend">
-      <h2>続いている問題（直近4週の傾向）</h2>
-      <p class="ac-note" id="sx-trend-weeks"></p>
-      <ul class="sx-trs" id="sx-trend-list"></ul>
-    </div>
-
-    <div class="ac-card sx-card" id="sx-area">
-      <h2 id="sx-area-title">5店舗の比較（カテゴリ別）</h2>
-      <div id="sx-area-class" class="sx-clss"></div>
-      <p class="ac-note" id="sx-area-note"></p>
-      <h3 class="sx-h3">自店とエリア平均の差（荒利の差が大きい順）</h3>
-      <ul class="sx-gaps" id="sx-gap-list"></ul>
-      <details class="sx-more" id="sx-heat-details"><summary>ヒートマップ（カテゴリ × 店舗）</summary>
-        <div class="ac-chips" id="sx-heat-mode" role="group" aria-label="指標"></div>
-        <p class="ac-note">色はエリア平均（加重平均）との差。緑＝良い、赤＝悪い。灰色の文字は販売が少なく、率がぶれやすいカテゴリです。</p>
-        <div class="ac-scroll"><table class="ac-table ac-heat sx-heat" id="sx-heat"><thead></thead><tbody></tbody></table></div>
-      </details>
-    </div>
-
-    <div class="ac-card sx-card" id="sx-support">
-      <h2>本部支援を含めた実質利益</h2>
-      <p class="ac-note" id="sx-sup-note"></p>
-      <div id="sx-sup-body"></div>
-    </div>
-
-    <details class="ac-card ac-details sx-detail" id="sx-old">
-      <summary><h2>詳細データ（週別の推移・カテゴリ表・前年比ヒートマップなど）</h2></summary>
+    <div class="ac-chips" id="store-chips" role="group" aria-label="店舗"></div>
 
     <div class="ac-card ac-hero" id="sr-card">
       <p class="ac-note" id="sr-eyebrow">店舗レポート</p>
@@ -716,7 +532,6 @@ tr.sx-odd td{background:var(--ax-warn-bg)}
         <table class="ac-table ac-heat" id="heat-table"><thead><tr></tr></thead><tbody></tbody></table>
       </div>
     </div>
-      </details>
   </section>
 
   <!-- 月次 -->
@@ -778,8 +593,15 @@ tr.sx-odd td{background:var(--ax-warn-bg)}
     </div>
     <div class="ac-card" id="drv-rules">
       <h2>判定のルール</h2>
-      <dl class="ac-dl" id="drv-rules-dl"></dl>
-      <p class="ac-note">以前の判定（販売率90%超 かつ 売変III率8%以下）は、販売率＝100%−売変III率のため実質「売変III率8%以下」と同じ条件でした。今は売変III率だけで判定し、廃棄額・採用SKU・値引一致率・販売の推移・機会ロスを組み合わせます。基準は店舗別ページの「判定基準の設定」で変えられます。</p>
+      <dl class="ac-dl">
+        <dt>販売率</dt><dd>販売高 ÷（販売高 ＋ 値引高 ＋ 廃棄高）。並べた量のうち売れた割合です。</dd>
+        <dt>売変III率</dt><dd>（値引高 ＋ 廃棄高）÷ 仕入高。仕入高 ＝ 販売高 ＋ 値引高 ＋ 廃棄高。売変III率 ＋ 販売率 ＝ 100%。</dd>
+        <dt><span class="ac-drv up">▲ 上げるべき</span></dt><dd>次の3つがそろったときだけ：販売率が90%より上、採用SKUが100%以下、売変III率（値引＋廃棄）が8%以下。売れ残りが少なく、もっと並べても売れる余地があります。</dd>
+        <dt><span class="ac-drv hold">→ 上げない</span></dt><dd>販売率は90%より上でも、売変III率（値引＋廃棄）が8%を超えている。上げると売変IIIが増えるため、今のまま。</dd>
+        <dt><span class="ac-drv down">▼ 下げる検討</span></dt><dd>販売率が90%以下で、採用SKUが100%。品揃えは推奨どおりなのに売れ残っているので、ドライバを下げる候補です。</dd>
+        <dt><span class="ac-drv over">SKU多い</span></dt><dd>採用SKUが100%を超えている。推奨より多く並べているので、ドライバを上げる前（販売率90%超）でも下げる前（90%以下）でも、まず推奨（100%）にそろえます。</dd>
+        <dt><span class="ac-drv sku">SKU不足</span></dt><dd>販売率が90%以下で、採用SKUが100%未満。ドライバを触る前に、まず採用SKUを100%にそろえて確認します。</dd>
+      </dl>
     </div>
     <div class="ac-card" id="drv-matrix-card">
       <h2 id="drv-matrix-title">カテゴリ × 店舗の判定</h2>
@@ -1140,7 +962,7 @@ function scatter(box, pts) {
 
 /* ---------- pages ---------- */
 // 「表示する週」と「この週のポイント」が効くタブ。ほかのタブでは隠して、選んでも変わらないものを見せない。
-const WEEK_PAGES = ['overview', 'driver'];
+const WEEK_PAGES = ['overview', 'store', 'driver'];
 function setPage(p) {
   state.page = p;
   document.querySelectorAll('.ac-tab').forEach((b) => { const on = b.dataset.page === p; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -1162,9 +984,6 @@ tabs.forEach((b, i) => {
 });
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== state.page && tabs.some((b) => b.dataset.page === h)) setPage(h); });
 el('week-pick').addEventListener('change', (e) => { state.week = e.target.value; state.catPeriod = null; draw(); });
-el('sx-store').addEventListener('change', (e) => { state.store = e.target.value; state.catPeriod = null; axState.cat = null; draw(); });
-el('sx-week').addEventListener('change', (e) => { state.week = e.target.value; state.catPeriod = null; draw(); });
-el('sx-old').addEventListener('toggle', () => { if (el('sx-old').open) draw(); });
 
 function weeksSorted() {
   return dash.data('week_sum').status === 'ok' ? dash.data('week_sum').data : [];
@@ -1781,591 +1600,20 @@ function drawSupport() {
   }));
 }
 
-/* ---------- 店舗別：分析（重点改善・要因・廃棄・発注判定・継続傾向・5店比較・本部支援） ---------- */
-/* 金額はすべてレポートの「前週」欄（火〜日の6日間の速報値）の1日あたり。本部支援だけは別レポート（火〜月の7日間の確定値）。 */
-const AX_DEF = { minSales: 300, lossHi: 10, lossLo: 5, wasteMin: 300, skuOver: 110, skuUnder: 90, matchLow: 80, oppMin: 300, moveMin: 300 };
-const AX_LABEL = {
-  minSales: ['判断に使う最低の販売高', '円／日', '販売がこれより少ないカテゴリは「判断保留」'],
-  lossHi: ['売変III率が高い', '%以上', '直近3週のうち2週以上この率以上で、廃棄も多いと「発注減検討」'],
-  lossLo: ['売変III率が低い', '%以下', '2週続けてこの率以下で販売が落ちていないと「発注増検討」の候補'],
-  wasteMin: ['廃棄が多い', '円／日以上', '発注減・値引実行確認の条件'],
-  skuOver: ['SKU過多', '%以上', '採用SKU率がこれ以上で売変III率も高いと「SKU過多」'],
-  skuUnder: ['SKU不足', '%未満', '採用SKU率がこれ未満で売変III率が低いと「SKU不足」'],
-  matchLow: ['値引一致率が低い', '%未満', '廃棄が値引より多いと「値引実行確認」'],
-  oppMin: ['機会ロスが多い', '円／日以上', '機会ロスのデータがある週は、これ以上で「発注増検討」'],
-  moveMin: ['重点改善に出す変化の大きさ', '円／日以上', '荒利益の減少・廃棄の増加がこれ以上のとき'],
-};
-const AX_KEY = 'aico-ax-settings-v1';
-const axCfg = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(AX_KEY) || '{}') || {}; } catch (e) { s = {}; } const o = { ...AX_DEF }; Object.keys(AX_DEF).forEach((k) => { if (Number.isFinite(+s[k])) o[k] = +s[k]; }); return o; })();
-const axSave = () => { try { localStorage.setItem(AX_KEY, JSON.stringify(axCfg)); } catch (e) { /* 保存できない環境でも動く */ } };
-const axState = { wasteMode: 'amount', cat: null, heat: 'waste_rate' };
-
-// 前年比：前年の値がゼロ・マイナスのときに出る極端な値（0%未満・300%超）は評価に使わない
-const yoyOk = (v) => v != null && v !== '' && Number.isFinite(+v) && +v >= 0 && +v <= 300;
-const num = (v) => (v == null || v === '' || !Number.isFinite(+v) ? null : +v);
-const cm = (r) => {
-  const s = +(r && r.sales) || 0, d = +(r && r.discount) || 0, w = +(r && r.waste) || 0, g = +(r && r.gross_profit) || 0, p = s + d + w;
-  return { s, d, w, g, loss: d + w, buy: p, sell: p > 0 ? s / p : null, lr: p > 0 ? (d + w) / p : null, wr: s > 0 ? w / s : null, dr: s > 0 ? d / s : null, gr: s > 0 ? g / s : null };
-};
-const yen = (v) => `${fInt(Math.round(v))}円`;
-const sgnY = (v) => (Math.round(v) > 0 ? '+' : Math.round(v) < 0 ? '−' : '±') + fInt(Math.abs(Math.round(v)));
-const mk = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-
-let axMemo = null;
-function axData() {
-  const wt = dash.data('weekly_total').data, wc = dash.data('weekly_category').data;
-  if (axMemo && axMemo.wt === wt && axMemo.wc === wc) return axMemo;
-  const weeks = [...new Set(wt.map((r) => r.week_start))].sort();
-  const endOf = new Map(wt.map((r) => [r.week_start, r.week_end]));
-  const idx = new Map(wc.map((r) => [r.store + '|' + r.week_start + '|' + r.category, r]));
-  const tot = new Map(wt.map((r) => [r.store + '|' + r.week_start, r]));
-  // カテゴリはレポートの並び（データに出てきた順）
-  const cats = [...new Set(wc.map((r) => r.category))];
-  return (axMemo = { wt, wc, weeks, endOf, idx, tot, cats, stores: storeOrder(wt) });
-}
-const axRow = (D, s, w, c) => D.idx.get(`${s}|${w}|${c}`) || null;
-
-// エリア（収録店舗）の加重平均：分母（販売高・仕入高）を足してから割る
-function axArea(D, w, c) {
-  const a = { s: 0, d: 0, w: 0, g: 0, n: 0 };
-  D.stores.forEach((st) => { const r = axRow(D, st, w, c); if (!r) return; a.s += +r.sales; a.d += +r.discount; a.w += +r.waste; a.g += +r.gross_profit; a.n += 1; });
-  const p = a.s + a.d + a.w;
-  return { ...a, wr: a.s > 0 ? a.w / a.s : null, gr: a.s > 0 ? a.g / a.s : null, sell: p > 0 ? a.s / p : null, lr: p > 0 ? (a.d + a.w) / p : null };
-}
-
-// 直近4週の傾向（古い→新しいの4つの値）。badUp=true は「増えると悪い」（廃棄など）
-function axTrend(vals, badUp, thr) {
-  const v = vals.filter((x) => x != null);
-  if (v.length < 3) return { k: 'na', run: 0 };
-  const st = [];
-  for (let i = 1; i < v.length; i++) { const d = v[i] - v[i - 1]; st.push(Math.abs(d) < thr ? 0 : (d > 0) === badUp ? -1 : 1); }
-  const n = st.length, l = st[n - 1], p = st[n - 2];
-  let run = 0; for (let i = n - 1; i >= 0 && st[i] === -1; i--) run++;
-  if (run >= 3) return { k: 'w3', run };
-  if (run === 2) return { k: 'w2', run };
-  if (l === -1 && p === 1) return { k: 'rebound', run };
-  if (l === -1) return { k: 'w1', run };
-  if (l === 1 && p === -1) return { k: 'temp', run: 0 };
-  if (l === 1 && p === 1) return { k: 'imp', run: 0 };
-  return { k: 'flat', run: 0 };
-}
-const TR_L = { w3: ['3週連続悪化', 'bad'], w2: ['2週連続悪化', 'bad'], rebound: ['改善後の再悪化', 'warn'], w1: ['今週だけ悪化', 'warn'], temp: ['一時的な悪化（今週は回復）', 'muted'], imp: ['改善傾向', 'good'], flat: ['大きな変化なし', 'muted'], na: ['データ不足', 'muted'] };
-const TR_RANK = { w3: 0, w2: 1, rebound: 2, w1: 3, temp: 4, imp: 5, flat: 6, na: 7 };
-function axCatTrends(D, S, W, c) {
-  const i = D.weeks.indexOf(W), last4 = D.weeks.slice(Math.max(0, i - 3), i + 1);
-  const rows = last4.map((w) => axRow(D, S, w, c));
-  const gv = rows.map((x) => (x ? +x.gross_profit : null)), wv = rows.map((x) => (x ? +x.waste : null));
-  const mg = d3.mean(gv.filter((x) => x != null).map(Math.abs)) || 0, mw = d3.mean(wv.filter((x) => x != null)) || 0;
-  return { last4, gv, wv, tg: axTrend(gv, false, Math.max(100, 0.05 * mg)), tw: axTrend(wv, true, Math.max(100, 0.1 * mw)) };
-}
-
-/* 発注判定。販売率＝100%−売変III率なので、ここでは売変III率だけを使う（同じことを2回数えない） */
-const JD = { dec: ['発注減検討', 'bad'], disc: ['値引実行確認', 'warn'], over: ['SKU過多', 'warn'], inc: ['発注増検討', 'good'], under: ['SKU不足', 'warn'], keep: ['現状維持', 'muted'], hold: ['判断保留', 'muted'] };
-const JD_ORDER = ['dec', 'disc', 'over', 'inc', 'under', 'keep', 'hold'];
-function axJudge(D, S, W, c) {
-  const r = axRow(D, S, W, c);
-  if (!r) return null;
-  const C = axCfg, m = cm(r), sku = num(r.sku_rate), match = num(r.discount_sku_match), opp = num(r.opp_loss);
-  const upto = D.weeks.filter((w) => w <= W);
-  const hist = upto.slice(-3).map((w) => axRow(D, S, w, c)).map((x) => (x ? cm(x) : null));
-  const lrPct = m.lr == null ? null : m.lr * 100;
-  const highN = hist.filter((h) => h && h.lr != null && h.lr * 100 >= C.lossHi).length;
-  const low2 = hist.slice(-2).filter((h) => h && h.lr != null && h.lr * 100 <= C.lossLo).length === 2;
-  const sPrev = upto.slice(-4, -1).map((w) => axRow(D, S, w, c)).filter(Boolean).map((x) => +x.sales);
-  const sTrend = sPrev.length ? m.s / d3.mean(sPrev) - 1 : null;
-  const lrT = lrPct == null ? '—' : lrPct.toFixed(1) + '%';
-  let k, why;
-  if (m.s < C.minSales || lrPct == null) { k = 'hold'; why = `販売高が少ない（${yen(m.s)}／日）ため判断しません`; }
-  else if (sku != null && sku >= C.skuOver && lrPct >= C.lossHi) { k = 'over'; why = `採用SKU ${sku}%（推奨より多い）で、売変III率も ${lrT}`; }
-  else if (match != null && match < C.matchLow && m.w >= C.wasteMin && m.w > m.d) { k = 'disc'; why = `値引一致率 ${match}%。廃棄 ${yen(m.w)}が値引 ${yen(m.d)}より多い`; }
-  else if (lrPct >= C.lossHi && m.w >= C.wasteMin && highN >= 2) { k = 'dec'; why = `売変III率 ${lrT}（直近3週のうち${highN}週が${C.lossHi}%以上）・廃棄 ${yen(m.w)}`; }
-  else if (sku != null && sku < C.skuUnder && lrPct <= C.lossLo) { k = 'under'; why = `採用SKU ${sku}%（推奨より少ない）で、売変III率 ${lrT}と売れ残りが少ない`; }
-  else if (low2 && (sTrend == null || sTrend > -0.05)) {
-    if (opp == null) { k = 'inc'; why = `売変III率が2週続けて${C.lossLo}%以下。欠品・機会ロスのデータがないため、欠品の確認が必要な候補`; }
-    else if (opp >= C.oppMin) { k = 'inc'; why = `売変III率 ${lrT}・機会ロス ${yen(opp)}／日`; }
-    else { k = 'keep'; why = `売変III率 ${lrT}と低いが、機会ロスは ${yen(opp)}と小さい`; }
-  } else if (lrPct >= C.lossHi && m.w >= C.wasteMin) { k = 'keep'; why = `売変III率 ${lrT}は高いが今週だけ（一時的かどうか来週確認）`; }
-  else { k = 'keep'; why = `売変III率 ${lrT}`; }
-  return { k, r, m, sku, match, opp, lr: m.lr, sell: m.sell, sTrend, why, needCheck: k === 'inc' && opp == null };
-}
-
-/* 今週の重点改善事項：金額への影響 × 継続期間で並べ、同じカテゴリは1件にまとめる */
-function axIssues(D, S, W) {
-  const i = D.weeks.indexOf(W), P = D.weeks[i - 1], C = axCfg, out = [];
-  if (!P) return out;
-  const pers = (t) => (t.k === 'w3' ? 1.6 : t.k === 'w2' ? 1.35 : t.k === 'rebound' ? 1.2 : 1);
-  const trTxt = (t, what) => (t.k === 'w3' || t.k === 'w2' || t.k === 'rebound' ? `（${what}：${TR_L[t.k][0]}）` : '');
-  D.cats.forEach((c) => {
-    const b = axRow(D, S, W, c); if (!b) return;
-    const a = axRow(D, S, P, c), B = cm(b), A = cm(a), T = axCatTrends(D, S, W, c), J = axJudge(D, S, W, c);
-    const dg = B.g - A.g, dw = B.w - A.w, ds = B.s - A.s, dd = B.d - A.d;
-    const match = num(b.discount_sku_match);
-    const ev = `荒利益 ${fInt(A.g)}→${fInt(B.g)}・販売 ${sgnY(ds)}・値引 ${sgnY(dd)}・廃棄 ${sgnY(dw)}`;
-    const cand = [];
-    if (dg <= -C.moveMin) {
-      const parts = []; if (ds <= -100) parts.push('販売の減少'); if (dw >= 100) parts.push('廃棄の増加'); if (dd >= 100) parts.push('値引の増加');
-      const why = ds > 0 ? '販売は増えているのに荒利益が減っています。' : parts.length >= 2 ? `${parts.join('と')}が同時に起きています。` : parts.length ? `${parts[0]}が見られます。` : '販売・値引・廃棄の動きは小さく、売価や原価の変化の可能性があります。';
-      cand.push({ type: 'gp', score: -dg * pers(T.tg), sev: -dg,
-        text: `${c}の荒利益高が前週より${fInt(Math.round(-dg))}円減少。${why}`,
-        problem: `荒利益高が前週より${fInt(Math.round(-dg))}円／日減少${trTxt(T.tg, '荒利益')}`, evidence: ev,
-        action: ds < 0 && dw >= 150 ? '販売が落ちたのに廃棄が増えている＝発注が売れる数より多い状態。発注数・ドライバを下げ、値引推奨を実行する' : dw >= Math.max(100, -ds) ? '廃棄が増えた商品の発注数とドライバを確認し、値引推奨を実行する' : ds < 0 ? '販売が落ちた理由（売場・欠品・天候）を確認し、売れ残るなら発注を減らす' : '値引の額と時間帯、売価の変更を確認する',
-        kpi: `${c}の荒利益高 ${fInt(A.g)}円以上（今週 ${fInt(B.g)}円）` });
-    }
-    if (dw >= C.moveMin * 0.67) {
-      cand.push({ type: 'waste', score: dw * pers(T.tw), sev: dw,
-        text: `${c}の廃棄高が前週より${fInt(Math.round(dw))}円増加。発注数とドライバを確認してください。`,
-        problem: `廃棄高が前週より${fInt(Math.round(dw))}円／日増加${trTxt(T.tw, '廃棄')}`,
-        evidence: `廃棄 ${fInt(A.w)}→${fInt(B.w)}・廃棄率 ${A.wr == null ? '—' : fRate(A.wr)}→${fRate(B.wr)}${match != null ? `・値引一致率 ${match}%` : ''}`,
-        action: match != null && match < C.matchLow ? '値引推奨が実行されていない可能性。値引の実行を確認し、発注数も見直す' : '発注数とドライバを確認し、売れ残る時間帯を確認する',
-        kpi: `${c}の廃棄高 ${fInt(A.w)}円以下（今週 ${fInt(B.w)}円）` });
-    }
-    // 継続して廃棄が多い：直近4週のうち3週以上、エリア平均より廃棄が多い
-    const ex = T.last4.map((w) => { const r = axRow(D, S, w, c); if (!r) return null; const ar = axArea(D, w, c); return ar.wr == null ? null : +r.waste - +r.sales * ar.wr; });
-    const exN = ex.filter((x) => x != null && x >= C.moveMin / 2).length;
-    if (exN >= 3 && D.stores.length > 1) {
-      const avgEx = d3.mean(ex.filter((x) => x != null));
-      cand.push({ type: 'persist', score: avgEx * 1.4, sev: avgEx,
-        text: `${c}は直近${T.last4.length}週のうち${exN}週でエリア平均より廃棄が多い（平均 ${fInt(Math.round(avgEx))}円／日多い）。`,
-        problem: `廃棄が続けてエリア平均より多い（${T.last4.length}週中${exN}週）`, evidence: `エリア平均の廃棄率に比べた廃棄の差：${ex.map((x) => (x == null ? '—' : sgnY(x))).join('・')}（古い週→今週）`,
-        action: '発注数・ドライバを1段階下げ、売れ残る時間帯の値引を確認する', kpi: `${c}の廃棄率をエリア平均（${fRate(axArea(D, W, c).wr)}）に近づける` });
-    }
-    if (J && J.k === 'inc') cand.push({ type: 'inc', score: J.opp != null ? J.opp * (B.gr || 0.3) : B.s * 0.01, sev: J.opp != null ? J.opp : 0,
-      text: `${c}は売変III率が${fRate(J.lr)}と低いため、${J.opp == null ? '欠品状況を確認した上で' : `機会ロスも${fInt(J.opp)}円あり、`}発注増を検討してください。`,
-      problem: `売れ残りが少ない（売変III率 ${fRate(J.lr)}）`, evidence: J.why,
-      action: J.opp == null ? '夕方以降の欠品を確認し、欠品が多ければドライバを上げて発注を増やす' : 'ドライバを上げて発注を増やし、翌週の廃棄を確認する', kpi: `${c}の販売高（今週 ${fInt(B.s)}円）と売変III率 ${C.lossHi}%未満` });
-    if (J && (J.k === 'dec' || J.k === 'disc' || J.k === 'over')) cand.push({ type: J.k, score: B.loss * 0.5 * pers(T.tw), sev: B.loss,
-      text: `${c}：${JD[J.k][0]}。${J.why}。`, problem: JD[J.k][0], evidence: J.why,
-      action: J.k === 'over' ? '推奨より多いSKUを絞る' : J.k === 'disc' ? '値引推奨どおりに値引を実行する' : '発注数・ドライバを下げる', kpi: `${c}の売変III率 ${C.lossHi}%未満（今週 ${fRate(J.lr)}）` });
-    if (!cand.length) return;
-    cand.sort((x, y) => y.score - x.score);
-    const top = cand[0];
-    // ほかの理由も根拠に添える
-    const extra = cand.slice(1).map((x) => x.problem).filter((p) => p !== top.problem);
-    out.push({ c, ...top, also: extra, score: top.score + d3.sum(cand.slice(1), (x) => x.score) * 0.3, T, J });
-  });
-  out.sort((a, b) => b.score - a.score);
-  return out.slice(0, 5).map((o) => ({ ...o, level: o.score >= 800 ? 'high' : o.score >= 350 ? 'mid' : 'low' }));
-}
-
-/* ---------- 小さな描画部品 ---------- */
-function axMini(box, vals, labels, opt = {}) {
-  box.replaceChildren();
-  const W = Math.max(110, box.clientWidth || 140), H = opt.h || 34, p = 4;
-  const pts = vals.map((v, i) => [i, v]).filter((x) => x[1] != null);
-  if (pts.length < 2) { box.append(mk('span', 'sx-na', '推移なし')); return; }
-  const x = d3.scaleLinear([0, vals.length - 1], [p, W - p]);
-  const ext = d3.extent(pts, (q) => q[1]);
-  const y = d3.scaleLinear(ext[0] === ext[1] ? [ext[0] - 1, ext[1] + 1] : ext, [H - p, p]);
-  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('aria-hidden', 'true');
-  svg.append('path').attr('d', d3.line().x((q) => x(q[0])).y((q) => y(q[1]))(pts)).style('fill', 'none').style('stroke', opt.color || 'var(--ax-navy)').attr('stroke-width', 1.6).attr('stroke-linejoin', 'round');
-  pts.forEach((q, j) => svg.append('circle').attr('cx', x(q[0])).attr('cy', y(q[1])).attr('r', j === pts.length - 1 ? 3 : 1.8).style('fill', j === pts.length - 1 ? (opt.color || 'var(--ax-navy)') : 'var(--cds-chart-muted)'));
-  if (labels) svg.append('title').text(labels.map((l, i) => `${l} ${vals[i] == null ? '—' : opt.fmt ? opt.fmt(vals[i]) : vals[i]}`).join(' / '));
-}
-const tag = (label, tone) => mk('span', `sx-tag ${tone}`, label);
-const catBtn = (c) => { const b = mk('button', 'sx-cat', c); b.type = 'button'; b.title = `${c}の推移を見る`; b.addEventListener('click', () => { axState.cat = c; draw(); requestAnimationFrame(() => el('sx-cat-detail').scrollIntoView({ behavior: 'smooth', block: 'start' })); }); return b; };
-
-/* ---------- 文章コピー・画像保存（LINE共有用） ---------- */
-async function axCopy(text, btn) {
-  let done = false;
-  try { await navigator.clipboard.writeText(text); done = true; } catch (e) { /* 下の方法を試す */ }
-  if (!done) { const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0'; document.body.append(t); t.select(); try { done = document.execCommand('copy'); } catch (e) { done = false; } t.remove(); }
-  const old = btn.textContent; btn.textContent = done ? 'コピーしました' : 'コピーできませんでした'; setTimeout(() => { btn.textContent = old; }, 1800);
-}
-async function axSaveImage(title, sub, blocks, filename) {
-  const S = 2, W = 760, pad = 28, font = '"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif';
-  const cv = document.createElement('canvas'), x = cv.getContext('2d');
-  const wrap = (text, size, weight, maxW) => { x.font = `${weight} ${size}px ${font}`; const out = []; let line = ''; for (const ch of String(text)) { if (x.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; } if (line) out.push(line); return out; };
-  // まず高さを測る
-  const lay = []; let y = pad;
-  const push = (t, size, weight, color, indent = 0, gap = 6) => { wrap(t, size, weight, W - pad * 2 - indent).forEach((l) => { lay.push({ l, size, weight, color, x: pad + indent, y: y + size * 0.85 }); y += size * 1.5; }); y += gap; };
-  push(title, 22, 700, '#13294b', 0, 2); push(sub, 13, 400, '#5f6b73', 0, 14);
-  blocks.forEach((b) => {
-    lay.push({ box: true, y0: y - 6, color: b.color });
-    const y0 = y; push(b.head, 16, 700, '#1f2d33', 14, 4); b.lines.forEach(([k, v]) => push(`${k}：${v}`, 13, 400, '#33424a', 14, 2)); y += 10;
-    lay[lay.findIndex((q) => q.box && q.y0 === y0 - 6)].h = y - y0 - 4;
-  });
-  y += 10; lay.push({ l: 'Made by Biswash', size: 12, weight: 700, color: '#13294b', x: W - pad, y, right: true }); y += pad;
-  cv.width = W * S; cv.height = y * S; x.scale(S, S);
-  x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, y);
-  lay.forEach((q) => {
-    if (q.box) { x.fillStyle = '#f3f5f8'; x.fillRect(pad - 6, q.y0, W - pad * 2 + 12, q.h); x.fillStyle = q.color; x.fillRect(pad - 6, q.y0, 4, q.h); return; }
-    x.font = `${q.weight} ${q.size}px ${font}`; x.fillStyle = q.color; x.textAlign = q.right ? 'right' : 'left'; x.fillText(q.l, q.x, q.y);
-  });
-  const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
-  const file = new File([blob], filename, { type: 'image/png' });
-  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-}
-
-/* ---------- 店舗別ページ（上から：KPI → 重点改善 → 要因 → 廃棄 → 発注 → 継続 → 5店比較 → 支援） ---------- */
-function drawStoreAx() {
-  if (!ok('weekly_total', 'weekly_category')) return;
-  const D = axData();
-  if (!state.store || !D.stores.includes(state.store)) state.store = D.stores[0];
-  if (!state.week || !D.weeks.includes(state.week)) state.week = D.weeks[D.weeks.length - 1];
-  const S = state.store, W = state.week, wi = D.weeks.indexOf(W), P = D.weeks[wi - 1];
-  const wl = (w) => wkLabel(w, D.endOf.get(w));
-  // 固定バー
-  const ss = el('sx-store'), sw = el('sx-week');
-  ss.replaceChildren(...D.stores.map((s) => new Option(`${s}（${fullName(s)}）`, s))); ss.value = S;
-  sw.replaceChildren(...D.weeks.slice().reverse().map((w, i) => new Option(`${wl(w)}${i === 0 ? '（最新）' : ''}`, w))); sw.value = W;
-  el('sx-period').textContent = `${wl(W)}（火〜日の6日間・速報値）／金額は1日あたり${P ? `／前週＝${wl(P)}` : ''}`;
-  const tabs = document.querySelector('.ac-tabs');
-  document.documentElement.style.setProperty('--sx-top', getComputedStyle(tabs).position === 'sticky' ? `${tabs.offsetHeight}px` : '0px');
-
-  axKpis(D, S, W, P);
-  const issues = axIssues(D, S, W);
-  axFocus(D, S, W, P, issues);
-  axFactor(D, S, W, P);
-  axWaste(D, S, W, P);
-  axOrder(D, S, W);
-  axTrends(D, S, W);
-  axAreaCmp(D, S, W);
-  axSupport(D, S, W);
-  axCatDetail(D, S, W);
-}
-
-function axKpis(D, S, W, P) {
-  const cur = D.tot.get(`${S}|${W}`), pre = P ? D.tot.get(`${S}|${P}`) : null;
-  const i = D.weeks.indexOf(W), last4 = D.weeks.slice(Math.max(0, i - 3), i + 1);
-  const rows4 = last4.map((w) => D.tot.get(`${S}|${w}`));
-  const C = cm(cur), Pm = pre ? cm(pre) : null;
-  const sup = ok('support_weekly') ? dash.data('support_weekly').data.filter((r) => r.store === S).sort((a, b) => a.week_start.localeCompare(b.week_start)) : [];
-  const supW = sup.find((r) => r.week_start === W), supP = P ? sup.find((r) => r.week_start === P) : null;
-  const lastSup = sup.filter((r) => r.week_start <= W).slice(-1)[0];
-  const K = [
-    ['販売高', fInt(C.s), Pm && C.s - Pm.s, 'y', 1, cur.sales_yoy, rows4.map((r) => (r ? +r.sales : null)), fInt],
-    ['荒利益高', fInt(C.g), Pm && C.g - Pm.g, 'y', 1, cur.gp_yoy, rows4.map((r) => (r ? +r.gross_profit : null)), fInt],
-    ['荒利率', fRate(C.gr), Pm && C.gr - Pm.gr, 'p', 1, null, rows4.map((r) => (r ? cm(r).gr : null)), fRate],
-    ['廃棄高', fInt(C.w), Pm && C.w - Pm.w, 'y', -1, cur.waste_yoy, rows4.map((r) => (r ? +r.waste : null)), fInt],
-    ['値引高', fInt(C.d), Pm && C.d - Pm.d, 'y', -1, null, rows4.map((r) => (r ? +r.discount : null)), fInt],
-    ['売変III率', fRate(C.lr), Pm && C.lr - Pm.lr, 'p', -1, null, rows4.map((r) => (r ? cm(r).lr : null)), fRate, 'loss'],
-    ['販売率', fSell(C.sell), Pm && C.sell - Pm.sell, 'p', 1, null, rows4.map((r) => (r ? cm(r).sell : null)), fSell],
-    ['支援後荒利益高', supW ? fInt(supW.gp_after) : '—', supW && supP ? supW.gp_after - supP.gp_after : null, 'y', 1, supW ? supW.gp_after_yoy : null, last4.map((w) => { const r = sup.find((x) => x.week_start === w); return r ? +r.gp_after : null; }), fInt, 'sup'],
-  ];
-  el('sx-kpis').replaceChildren(...K.map(([l, v, d, k, good, yoy, s4, fmt, kind]) => {
-    const card = mk('div', 'sx-kpi' + (kind === 'loss' ? ' loss' : ''));
-    card.append(mk('span', 'sx-kpi-l', l));
-    const val = mk('span', 'sx-kpi-v', v); card.append(val);
-    const meta = mk('span', 'sx-kpi-s');
-    if (kind === 'sup' && !supW) {
-      meta.textContent = lastSup ? `この週の支援データなし（最新：${wkLabel(lastSup.week_start, addDays(lastSup.week_start, 6))}）` : '支援データなし';
-      card.classList.add('na');
-    } else {
-      if (d != null && Number.isFinite(d)) {
-        const zero = k === 'p' ? isZeroPt(d) : Math.round(d) === 0;
-        const t = mk('span', 'sx-delta ' + (zero ? '' : (d > 0) === (good > 0) ? 'good' : 'bad'), `前週${k === 'p' ? '差' : '比'} ${k === 'p' ? (zero ? '' : d > 0 ? '▲' : '▼') + fPt(d) : (Math.round(d) > 0 ? '▲' : Math.round(d) < 0 ? '▼' : '') + sgnY(d)}`);
-        meta.append(t);
-      }
-      if (yoy != null) meta.append(mk('span', yoyOk(yoy) ? (+yoy < 100 ? (good > 0 ? 'bad' : 'good') : (good > 0 ? 'good' : 'bad')) : 'muted', ` 前年比 ${yoyOk(yoy) ? fYoy(yoy) : '参考外'}`));
-      if (kind === 'sup') meta.append(mk('span', 'muted', ' ・7日間確定値'));
-    }
-    card.append(meta);
-    const sp = mk('div', 'sx-kpi-sp'); card.append(sp);
-    requestAnimationFrame(() => axMini(sp, s4, last4.map(wkShort), { fmt, color: kind === 'loss' ? 'var(--color-bad)' : undefined }));
-    return card;
-  }));
-}
-
-function axFocus(D, S, W, P, issues) {
-  const list = el('sx-focus-list');
-  const head = el('sx-focus-head');
-  if (!P) { head.textContent = '前週のデータがないため、比較できません。'; list.replaceChildren(); return; }
-  head.textContent = issues.length ? `金額への影響・悪化の大きさ・続いている期間から、優先度の高い順に${issues.length}件。` : '大きな悪化は見つかりませんでした。今の運用を続けてください。';
-  const LV = { high: ['高', 'bad'], mid: ['中', 'warn'], low: ['低', 'navy'] };
-  list.replaceChildren(...issues.map((o, n) => {
-    const li = mk('li', 'sx-issue ' + o.level);
-    const det = mk('details');
-    const sm = mk('summary');
-    sm.append(mk('span', 'sx-no', String(n + 1)), tag(`優先度 ${LV[o.level][0]}`, LV[o.level][1]), mk('span', 'sx-issue-t', o.text));
-    det.append(sm);
-    const dl = mk('dl', 'sx-dl');
-    [['対象カテゴリ', o.c], ['問題点', o.problem + (o.also.length ? `（ほかに：${o.also.join('・')}）` : '')], ['根拠の数値', o.evidence + '（円／日）'], ['推奨アクション', o.action], ['翌週に確認する数字', o.kpi]]
-      .forEach(([k, v]) => { dl.append(mk('dt', null, k), mk('dd', null, v)); });
-    const more = catBtn(o.c); more.textContent = `${o.c}の推移を見る`;
-    det.append(dl, more);
-    li.append(det);
-    return li;
-  }));
-  const text = () => [`【${S} 今週やること】${wkLabel(W, D.endOf.get(W))}（6日間の速報・1日あたり）`,
-    ...issues.map((o, n) => `${n + 1}. ${o.c}｜${o.problem}\n　根拠：${o.evidence}\n　やること：${o.action}\n　来週見る数字：${o.kpi}`), 'Made by Biswash'].join('\n');
-  const cp = el('sx-copy'), im = el('sx-img');
-  cp.onclick = () => axCopy(text(), cp);
-  im.onclick = () => axSaveImage(`${S}　今週やること`, `${fullName(S)}・${wkLabel(W, D.endOf.get(W))}（火〜日の6日間の速報・金額は1日あたり）`,
-    issues.map((o, n) => ({ head: `${n + 1}. ${o.c}（優先度 ${LV[o.level][0]}）`, color: o.level === 'high' ? '#c62828' : o.level === 'mid' ? '#c66a00' : '#13294b', lines: [['問題点', o.problem], ['根拠', o.evidence], ['やること', o.action], ['来週見る数字', o.kpi]] })),
-    `${S}_今週やること_${W}.png`);
-  cp.disabled = im.disabled = !issues.length;
-}
-
-function axFactor(D, S, W, P) {
-  const box = el('sx-factor-chart'), tb = el('sx-factor-table').querySelector('tbody'), note = el('sx-factor-note');
-  if (!P) { box.replaceChildren(mk('p', 'ac-note', '前週のデータがありません。')); tb.replaceChildren(); return; }
-  const rows = D.cats.map((c) => { const a = axRow(D, S, P, c), b = axRow(D, S, W, c); if (!a && !b) return null; const A = cm(a), B = cm(b); return { c, dg: B.g - A.g, ds: B.s - A.s, dw: B.w - A.w, dd: B.d - A.d, odd: B.s - A.s > 0 && B.g - A.g < 0 }; })
-    .filter((r) => r && (Math.abs(r.dg) >= 1 || Math.abs(r.ds) >= 1)).sort((a, b) => a.dg - b.dg);
-  const t0 = D.tot.get(`${S}|${P}`), t1 = D.tot.get(`${S}|${W}`), dT = t1.gross_profit - t0.gross_profit, dC = d3.sum(rows, (r) => r.dg);
-  const odd = rows.filter((r) => r.odd);
-  note.replaceChildren(`店舗全体の荒利益高は前週から `, mk('b', dT >= 0 ? 'ac-pos' : 'ac-neg', `${sgnY(dT)}円／日`), `（カテゴリの合計 ${sgnY(dC)}円。差は四捨五入）。`,
-    odd.length ? mk('span', 'sx-warn-t', ` 販売が増えたのに荒利益が減ったカテゴリ：${odd.map((r) => r.c).join('・')}。`) : '');
-  // ＋−の横棒
-  box.replaceChildren();
-  const Wd = Math.max(300, box.clientWidth), rh = 26, m = { l: 118, r: 70, t: 6, b: 6 }, H = rows.length * rh + m.t + m.b;
-  const ext = d3.max(rows, (r) => Math.abs(r.dg)) || 1;
-  const x = d3.scaleLinear([-ext, ext], [m.l + 48, Wd - m.r]);
-  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${Wd} ${H}`).attr('role', 'img');
-  svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', 0).attr('y2', H).style('stroke', 'var(--cds-chart-axis)');
-  const tip = makeTip(box);
-  rows.forEach((r, i) => {
-    const y = m.t + i * rh, g = svg.append('g').style('cursor', 'pointer');
-    g.append('rect').attr('x', 0).attr('y', y).attr('width', Wd).attr('height', rh).style('fill', 'transparent');
-    g.append('text').attr('x', m.l - 8).attr('y', y + rh / 2 + 4).attr('text-anchor', 'end').attr('font-size', 12).style('fill', r.odd ? 'var(--ax-warn)' : 'var(--color-fg)').style('font-weight', r.odd ? 700 : 400).text((r.odd ? '⚠ ' : '') + (r.c.length > 9 ? r.c.slice(0, 8) + '…' : r.c));
-    g.append('rect').attr('x', Math.min(x(0), x(r.dg))).attr('y', y + 5).attr('width', Math.max(1, Math.abs(x(r.dg) - x(0)))).attr('height', rh - 10).attr('rx', 3)
-      .style('fill', r.dg >= 0 ? 'var(--color-ok)' : 'var(--color-bad)').style('opacity', 0.85).style('stroke', r.odd ? 'var(--ax-warn)' : 'none').style('stroke-width', 2);
-    g.append('text').attr('x', r.dg >= 0 ? x(r.dg) + 4 : x(r.dg) - 4).attr('y', y + rh / 2 + 4).attr('text-anchor', r.dg >= 0 ? 'start' : 'end').attr('font-size', 11).style('fill', 'var(--color-fg-muted)').text(sgnY(r.dg));
-    g.call(hoverOn, () => { const s = box.clientWidth / Wd; tip.show(x(r.dg) * s, y * s, `${r.c}（前週との差・円／日）`, [[null, '荒利益', sgnY(r.dg)], [null, '販売', sgnY(r.ds)], [null, '値引', sgnY(r.dd)], [null, '廃棄', sgnY(r.dw)]]); }, () => tip.hide());
-    g.on('click', () => { axState.cat = r.c; draw(); });
-  });
-  tb.replaceChildren(...rows.slice().sort((a, b) => a.dg - b.dg).map((r) => {
-    const tr = mk('tr', r.odd ? 'sx-odd' : '');
-    const c0 = mk('td'); c0.append(catBtn(r.c)); if (r.odd) c0.append(tag('販売↑荒利↓', 'warn'));
-    tr.append(c0, td(sgnY(r.dg), r.dg < 0 ? 'ac-neg' : 'ac-pos'), td(sgnY(r.ds)), td(sgnY(r.dw), r.dw > 0 ? 'ac-neg' : ''), td(sgnY(r.dd), r.dd > 0 ? 'ac-neg' : ''));
-    return tr;
-  }));
-}
-
-function axWaste(D, S, W, P) {
-  const C = axCfg, i = D.weeks.indexOf(W), last4 = D.weeks.slice(Math.max(0, i - 3), i + 1);
-  const MODES = [['amount', '廃棄高'], ['rate', '廃棄率'], ['up', '前週から増加'], ['persist', '継続して多い'], ['yoy', '前年より悪化'], ['area', 'エリア平均比']];
-  el('sx-waste-mode').replaceChildren(...MODES.map(([k, l]) => { const b = mk('button', 'ac-chip', l); b.type = 'button'; b.setAttribute('aria-pressed', String(axState.wasteMode === k)); b.addEventListener('click', () => { axState.wasteMode = k; draw(); }); return b; }));
-  const base = D.cats.map((c) => { const r = axRow(D, S, W, c); if (!r) return null; const B = cm(r), A = cm(P ? axRow(D, S, P, c) : null), ar = axArea(D, W, c); return { c, r, B, A, ar, ex: ar.wr == null ? null : B.w - B.s * ar.wr }; }).filter(Boolean);
-  let rows = [], note = '', val, bar;
-  const mode = axState.wasteMode;
-  if (mode === 'amount') { rows = base.filter((x) => x.B.w > 0).sort((a, b) => b.B.w - a.B.w); val = (x) => `${fInt(x.B.w)}円`; bar = (x) => x.B.w; note = '今週の廃棄高（1日あたり）の多い順。'; }
-  if (mode === 'rate') { rows = base.filter((x) => x.B.s >= C.minSales && x.B.w > 0).sort((a, b) => b.B.wr - a.B.wr); val = (x) => `${fRate(x.B.wr)}（${fInt(x.B.w)}円）`; bar = (x) => x.B.wr; note = `廃棄高÷販売高の高い順（販売高 ${fInt(C.minSales)}円／日未満のカテゴリは除く）。`; }
-  if (mode === 'up') { rows = base.filter((x) => x.B.w - x.A.w > 0).sort((a, b) => (b.B.w - b.A.w) - (a.B.w - a.A.w)); val = (x) => `${sgnY(x.B.w - x.A.w)}円（${fInt(x.A.w)}→${fInt(x.B.w)}）`; bar = (x) => x.B.w - x.A.w; note = P ? `前週（${wkLabel(P, D.endOf.get(P))}）から廃棄高が増えた順。` : '前週のデータがありません。'; }
-  if (mode === 'persist') {
-    rows = base.map((x) => { const v = last4.map((w) => { const r = axRow(D, S, w, x.c); return r ? +r.waste : null; }); const top = last4.map((w) => { const all = D.cats.map((c) => axRow(D, S, w, c)).filter(Boolean).sort((a, b) => b.waste - a.waste).slice(0, 5).map((r) => r.category); return top5Has(all, x.c); }); return { ...x, v, n: top.filter(Boolean).length, avg: d3.mean(v.filter((q) => q != null)) || 0 }; })
-      .filter((x) => x.n >= 3).sort((a, b) => b.n - a.n || b.avg - a.avg);
-    val = (x) => `${x.n}週／${last4.length}週・平均 ${fInt(Math.round(x.avg))}円`; bar = (x) => x.avg; note = `直近${last4.length}週のうち3週以上、店内の廃棄高トップ5に入ったカテゴリ。`;
-  }
-  if (mode === 'yoy') {
-    const has = base.some((x) => num(x.r.waste_yoy) != null);
-    rows = base.filter((x) => yoyOk(x.r.waste_yoy) && +x.r.waste_yoy > 100 && x.B.w >= 50).sort((a, b) => (b.B.w - b.B.w / (b.r.waste_yoy / 100)) - (a.B.w - a.B.w / (a.r.waste_yoy / 100)));
-    val = (x) => `前年比 ${fYoy(x.r.waste_yoy)}（${fInt(x.B.w)}円・前年より約${fInt(Math.round(x.B.w - x.B.w / (x.r.waste_yoy / 100)))}円多い）`; bar = (x) => x.B.w - x.B.w / (x.r.waste_yoy / 100);
-    note = has ? '廃棄高の前年比が100%を超えたカテゴリ（前年より増えた金額の大きい順）。前年の廃棄がゼロのときなど、極端な前年比は除いています。' : 'この週はカテゴリ別の廃棄前年比のデータがありません（11/17週以降のみ収録）。';
-  }
-  if (mode === 'area') {
-    rows = base.filter((x) => x.ex != null && x.ex > 0 && D.stores.length > 1).sort((a, b) => b.ex - a.ex);
-    val = (x) => `${sgnY(x.ex)}円（自店 ${fRate(x.B.wr)}・エリア ${fRate(x.ar.wr)}）`; bar = (x) => x.ex;
-    note = `エリア（${D.stores.length}店）の廃棄率（Σ廃棄÷Σ販売の加重平均）で売った場合より、多く出ている廃棄の金額。`;
-  }
-  el('sx-waste-note').textContent = note;
-  const mx = d3.max(rows, bar) || 1;
-  el('sx-waste-list').replaceChildren(...(rows.length ? rows.slice(0, 10).map((x, n) => {
-    const li = mk('li', 'sx-rank-row');
-    li.append(mk('span', 'sx-no', String(n + 1)), catBtn(x.c), mk('span', 'sx-rank-v', val(x)));
-    const b = mk('span', 'sx-rank-bar'); b.style.width = `${Math.max(2, (bar(x) / mx) * 100)}%`; li.append(b);
-    return li;
-  }) : [mk('li', 'ac-note', '該当するカテゴリはありません。')]));
-  axPareto(base);
-}
-const top5Has = (list, c) => list.includes(c);
-
-function axPareto(base) {
-  const box = el('sx-pareto'), rows = base.filter((x) => x.B.w > 0).sort((a, b) => b.B.w - a.B.w);
-  box.replaceChildren();
-  const tot = d3.sum(rows, (x) => x.B.w);
-  if (!tot) { box.append(mk('p', 'ac-note', '今週は廃棄がありません。')); el('sx-pareto-note').textContent = ''; return; }
-  let cum = 0; rows.forEach((x) => { cum += x.B.w; x.cum = cum / tot; });
-  const k80 = rows.findIndex((x) => x.cum >= 0.8) + 1;
-  el('sx-pareto-note').replaceChildren('廃棄の多い順に並べ、線は累計の割合。上位 ', mk('b', null, `${k80}カテゴリ`), `（${rows.slice(0, k80).map((x) => x.c).join('・')}）で店舗の廃棄の80%を占めます。ここを減らすと、店全体の廃棄削減への効果が大きくなります。`);
-  const Wd = Math.max(300, box.clientWidth), rh = 24, m = { l: 118, r: 46, t: 20, b: 6 }, H = rows.length * rh + m.t + m.b;
-  const x = d3.scaleLinear([0, rows[0].B.w], [m.l, Wd - m.r]), xp = d3.scaleLinear([0, 1], [m.l, Wd - m.r]);
-  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${Wd} ${H}`).attr('role', 'img');
-  svg.append('line').attr('x1', xp(0.8)).attr('x2', xp(0.8)).attr('y1', m.t - 6).attr('y2', H - m.b).style('stroke', 'var(--ax-warn)').attr('stroke-dasharray', '4 3');
-  svg.append('text').attr('x', xp(0.8)).attr('y', 11).attr('text-anchor', 'middle').attr('font-size', 11).style('fill', 'var(--ax-warn)').text('累計80%');
-  rows.forEach((r, i) => {
-    const y = m.t + i * rh, g = svg.append('g').style('cursor', 'pointer');
-    g.append('text').attr('x', m.l - 8).attr('y', y + rh / 2 + 4).attr('text-anchor', 'end').attr('font-size', 12).style('fill', i < k80 ? 'var(--color-fg)' : 'var(--color-fg-muted)').style('font-weight', i < k80 ? 700 : 400).text(r.c.length > 9 ? r.c.slice(0, 8) + '…' : r.c);
-    g.append('rect').attr('x', m.l).attr('y', y + 5).attr('width', Math.max(1, x(r.B.w) - m.l)).attr('height', rh - 10).attr('rx', 3).style('fill', i < k80 ? 'var(--color-bad)' : 'var(--cds-chart-muted)').style('opacity', 0.8);
-    g.append('text').attr('x', Wd - 4).attr('y', y + rh / 2 + 4).attr('text-anchor', 'end').attr('font-size', 11).style('fill', 'var(--color-fg-muted)').text(fInt(r.B.w));
-    g.on('click', () => { axState.cat = r.c; draw(); });
-  });
-  svg.append('path').attr('d', d3.line().x((r) => xp(r.cum)).y((r, i) => m.t + i * rh + rh / 2)(rows)).style('fill', 'none').style('stroke', 'var(--ax-navy)').attr('stroke-width', 2);
-  rows.forEach((r, i) => svg.append('circle').attr('cx', xp(r.cum)).attr('cy', m.t + i * rh + rh / 2).attr('r', 2.5).style('fill', 'var(--ax-navy)'));
-}
-
-function axOrder(D, S, W) {
-  const J = D.cats.map((c) => axJudge(D, S, W, c)).filter(Boolean).map((j) => ({ ...j, c: j.r.category }));
-  const cnt = Object.fromEntries(JD_ORDER.map((k) => [k, J.filter((j) => j.k === k).length]));
-  el('sx-order-sum').replaceChildren(...JD_ORDER.filter((k) => cnt[k]).map((k) => tag(`${JD[k][0]} ${cnt[k]}`, JD[k][1])));
-  const card = (j) => {
-    const li = mk('li', 'sx-ord');
-    const h = mk('div', 'sx-ord-h'); h.append(tag(JD[j.k][0], JD[j.k][1]), catBtn(j.c)); if (j.needCheck) h.append(tag('欠品の確認が必要', 'warn'));
-    const nums = mk('div', 'sx-ord-n');
-    nums.textContent = `販売 ${fInt(j.m.s)}円・値引 ${fInt(j.m.d)}・廃棄 ${fInt(j.m.w)}・売変III率 ${j.lr == null ? '—' : fRate(j.lr)}・採用SKU ${j.sku == null ? '—' : j.sku + '%'}・値引一致 ${j.match == null ? '—' : j.match + '%'}・機会ロス ${j.opp == null ? 'データなし' : fInt(j.opp) + '円'}${j.sTrend == null ? '' : `・販売（直近3週平均比）${j.sTrend >= 0 ? '+' : '−'}${Math.abs(j.sTrend * 100).toFixed(0)}%`}`;
-    li.append(h, nums, mk('div', 'sx-ord-w', j.why));
-    return li;
-  };
-  const main = J.filter((j) => j.k !== 'keep' && j.k !== 'hold').sort((a, b) => JD_ORDER.indexOf(a.k) - JD_ORDER.indexOf(b.k) || b.m.loss - a.m.loss);
-  const rest = J.filter((j) => j.k === 'keep' || j.k === 'hold').sort((a, b) => b.m.s - a.m.s);
-  el('sx-order-list').replaceChildren(...(main.length ? main.map(card) : [mk('li', 'ac-note', '対応が必要なカテゴリはありません。')]));
-  el('sx-order-rest-n').textContent = `現状維持・判断保留（${rest.length}カテゴリ）`;
-  el('sx-order-rest').replaceChildren(...rest.map(card));
-  // 設定
-  const f = el('sx-settings-form');
-  if (!f.dataset.on) {
-    f.dataset.on = '1';
-    Object.keys(AX_DEF).forEach((k) => {
-      const [l, u, h] = AX_LABEL[k], row = mk('label', 'sx-set');
-      const inp = mk('input'); inp.type = 'number'; inp.inputMode = 'decimal'; inp.step = 'any'; inp.dataset.k = k;
-      inp.addEventListener('change', () => { const v = +inp.value; if (Number.isFinite(v) && v >= 0) { axCfg[k] = v; axSave(); draw(); } else inp.value = axCfg[k]; });
-      const t = mk('span', 'sx-set-l', l); const uu = mk('span', 'sx-set-u', u); const hh = mk('span', 'sx-set-h', h);
-      row.append(t, inp, uu, hh); f.append(row);
-    });
-    const rb = mk('button', 'ac-btn', '初期値に戻す'); rb.type = 'button';
-    rb.addEventListener('click', () => { Object.assign(axCfg, AX_DEF); axSave(); draw(); });
-    f.append(rb);
-  }
-  f.querySelectorAll('input').forEach((inp) => { if (document.activeElement !== inp) inp.value = axCfg[inp.dataset.k]; });
-}
-
-function axTrends(D, S, W) {
-  const items = D.cats.map((c) => { const r = axRow(D, S, W, c); if (!r) return null; const T = axCatTrends(D, S, W, c); return { c, T, r, rank: Math.min(TR_RANK[T.tg.k], TR_RANK[T.tw.k]), size: Math.max(Math.abs(+r.gross_profit), +r.waste) }; })
-    .filter((x) => x && ['w3', 'w2', 'rebound', 'temp', 'imp'].some((k) => x.T.tg.k === k || x.T.tw.k === k))
-    .sort((a, b) => a.rank - b.rank || b.size - a.size);
-  el('sx-trend-weeks').textContent = items.length ? `${wkLabel(items[0].T.last4[0], D.endOf.get(items[0].T.last4[0]))} 〜 ${wkLabel(W, D.endOf.get(W))} の4週。荒利益は減ると悪化、廃棄は増えると悪化。小さな変化（荒利益は平均の5%・廃棄は10%、どちらも最低100円）は「変化なし」として数えます。` : '';
-  el('sx-trend-list').replaceChildren(...(items.length ? items.slice(0, 10).map((x) => {
-    const li = mk('li', 'sx-tr');
-    const h = mk('div', 'sx-tr-h'); h.append(catBtn(x.c));
-    const g = mk('div', 'sx-tr-r'); g.append(mk('span', 'sx-tr-k', '荒利益'), tag(TR_L[x.T.tg.k][0], TR_L[x.T.tg.k][1]), mk('span', 'sx-tr-v', x.T.gv.map((v) => (v == null ? '—' : fInt(v))).join(' → ')));
-    const w = mk('div', 'sx-tr-r'); w.append(mk('span', 'sx-tr-k', '廃棄'), tag(TR_L[x.T.tw.k][0], TR_L[x.T.tw.k][1]), mk('span', 'sx-tr-v', x.T.wv.map((v) => (v == null ? '—' : fInt(v))).join(' → ')));
-    li.append(h, g, w); return li;
-  }) : [mk('li', 'ac-note', '続いている悪化・改善は見つかりませんでした。')]));
-}
-
-function axAreaCmp(D, S, W) {
-  const card = el('sx-area');
-  if (D.stores.length < 2) { card.hidden = true; return; }
-  card.hidden = false;
-  const C = axCfg, NS = D.stores.length;
-  el('sx-area-title').textContent = `${NS}店舗の比較（カテゴリ別・${wkShort(W)}週）`;
-  const MET = { sell: ['販売率', (m) => m.sell, 1], waste_rate: ['廃棄率', (m) => m.wr, -1], gp_rate: ['荒利率', (m) => m.gr, 1] };
-  el('sx-heat-mode').replaceChildren(...Object.entries(MET).map(([k, [l]]) => { const b = mk('button', 'ac-chip', l); b.type = 'button'; b.setAttribute('aria-pressed', String(axState.heat === k)); b.addEventListener('click', () => { axState.heat = k; draw(); }); return b; }));
-  const cats = D.cats.map((c) => ({ c, ar: axArea(D, W, c) })).filter((x) => x.ar.n > 0).sort((a, b) => b.ar.s - a.ar.s);
-  // 全店共通か特定店舗か
-  const common = [], specific = [];
-  cats.forEach(({ c, ar }) => {
-    const bad = D.stores.filter((st) => { const r = axRow(D, st, W, c); if (!r) return false; const m = cm(r); return m.s >= C.minSales && m.lr != null && m.lr * 100 >= C.lossHi; });
-    const over = D.stores.filter((st) => { const r = axRow(D, st, W, c); if (!r || ar.wr == null) return false; const m = cm(r); return m.s >= C.minSales && m.w - m.s * ar.wr >= 150 && m.wr >= ar.wr * 1.25; });
-    if (bad.length >= Math.ceil(NS * 0.6)) common.push({ c, n: bad.length });
-    else if (over.length && over.length <= Math.max(1, Math.floor(NS / 2))) specific.push({ c, st: over });
-  });
-  const cls = el('sx-area-class'); cls.replaceChildren();
-  const blk = (title, tone, items) => { const d = mk('div', 'sx-cls'); d.append(tag(title, tone)); d.append(mk('span', 'sx-cls-v', items.length ? items.join('、') : 'なし')); return d; };
-  cls.append(blk('全店共通の問題', 'bad', common.map((x) => `${x.c}（${x.n}/${NS}店で売変III率${C.lossHi}%以上）`)),
-    blk('特定店舗だけの問題', 'warn', specific.map((x) => `${x.c}（${x.st.join('・')}）`)));
-  el('sx-area-note').textContent = `全店共通＝${Math.ceil(NS * 0.6)}店以上で売変III率が${C.lossHi}%以上。特定店舗＝一部の店だけ、エリア平均の廃棄率の1.25倍以上で、廃棄が150円／日以上多い。エリア平均はΣ廃棄÷Σ販売などの加重平均です。`;
-  // 自店とエリア平均の差（金額と率）
-  const mine = cats.map(({ c, ar }) => { const r = axRow(D, S, W, c); if (!r) return null; const m = cm(r); return { c, m, ar, wex: ar.wr == null ? null : m.w - m.s * ar.wr, gex: ar.gr == null ? null : (m.gr - ar.gr) * m.s }; }).filter((x) => x && x.m.s >= C.minSales);
-  const worst = mine.filter((x) => x.gex != null).sort((a, b) => a.gex - b.gex).slice(0, 6);
-  el('sx-gap-list').replaceChildren(...worst.map((x) => {
-    const li = mk('li', 'sx-gap');
-    li.append(catBtn(x.c), mk('span', 'sx-gap-v ' + (x.gex < 0 ? 'ac-neg' : 'ac-pos'), `荒利 ${sgnY(x.gex)}円（${fRate(x.m.gr)} ／ エリア ${fRate(x.ar.gr)}）`),
-      mk('span', 'sx-gap-s', `廃棄 ${x.wex == null ? '—' : sgnY(x.wex) + '円'}（${fRate(x.m.wr)} ／ エリア ${fRate(x.ar.wr)}）`));
-    return li;
-  }));
-  // ヒートマップ
-  const [ml, f, good] = MET[axState.heat];
-  const t = el('sx-heat');
-  const hr = mk('tr'); hr.append(mk('th', null, 'カテゴリ'), ...D.stores.map((st) => { const th = mk('th', st === S ? 'me' : null, st); th.title = fullName(st); return th; }), mk('th', null, 'エリア'));
-  t.querySelector('thead').replaceChildren(hr);
-  t.querySelector('tbody').replaceChildren(...cats.map(({ c, ar }) => {
-    const tr = mk('tr'); const c0 = mk('td'); c0.append(catBtn(c)); tr.append(c0);
-    const av = f(ar);
-    D.stores.forEach((st) => {
-      const r = axRow(D, st, W, c), cell = mk('td', 'h' + (st === S ? ' me' : ''));
-      if (!r) { cell.textContent = '—'; tr.append(cell); return; }
-      const v = f(cm(r)); cell.textContent = v == null ? '—' : axState.heat === 'sell' ? fSell(v) : fRate(v);
-      if (+r.sales < C.minSales) { cell.classList.add('small'); cell.title = `${st} ${c}：販売高が${fInt(C.minSales)}円／日未満のため色を付けていません`; }
-      else if (v != null && av != null) { const d = (v - av) * good; const a = Math.min(1, Math.abs(d) / (axState.heat === 'waste_rate' ? 0.04 : 0.06)); cell.style.background = `color-mix(in srgb, ${d >= 0 ? 'var(--color-ok)' : 'var(--color-bad)'} ${Math.round(a * 28)}%, transparent)`; cell.title = `${st} ${c}：${ml} ${cell.textContent}（エリア ${axState.heat === 'sell' ? fSell(av) : fRate(av)}、差 ${fPt(v - av)}）`; }
-      tr.append(cell);
-    });
-    tr.append(mk('td', 'h area', av == null ? '—' : axState.heat === 'sell' ? fSell(av) : fRate(av)));
-    return tr;
-  }));
-  const hd = el('sx-heat-details'); if (!hd.dataset.init) { hd.dataset.init = '1'; if (window.innerWidth > 700) hd.open = true; }
-}
-
-function axSupport(D, S, W) {
-  const box = el('sx-sup-body'), note = el('sx-sup-note');
-  if (!ok('support_weekly')) { box.replaceChildren(mk('p', 'ac-note', '本部支援のデータがありません。')); return; }
-  const sup = dash.data('support_weekly').data.filter((r) => r.store === S).sort((a, b) => a.week_start.localeCompare(b.week_start));
-  if (!sup.length) { box.replaceChildren(mk('p', 'ac-note', `${S}の本部支援データはありません。`)); note.textContent = ''; return; }
-  const r = sup.find((x) => x.week_start === W) || sup.filter((x) => x.week_start <= W).slice(-1)[0] || sup[sup.length - 1];
-  const same = r.week_start === W;
-  const wl = wkLabel(r.week_start, addDays(r.week_start, 6));
-  note.textContent = `本部支援は別のレポート（火〜月の7日間の確定値）なので、AI.CO週次（6日間の速報）とは混ぜずに表示します。荒利は原価ベースの支援（支援(原価)）で計算し、売価ベースの支援は売変IIIとの比較だけに使います。${same ? '' : `この週の支援データはまだないため、最新の${wl}を表示しています。`}`;
-  const share = r.gp_after ? r.support_genka / r.gp_after : null;
-  const rows = [
-    ['支援前の荒利益高', fInt(r.gp), ''], ['本部支援（原価）', `+${fInt(r.support_genka)}`, ''], ['支援後の荒利益高', fInt(r.gp_after), `前年比 ${yoyOk(r.gp_after_yoy) ? fYoy1(r.gp_after_yoy) : '—'}`],
-    ['売変III（売価）', fInt(r.loss), ''], ['本部支援（売価）', `−${fInt(r.support_baika)}`, `売変IIIの ${r.loss ? fRate(r.support_baika / r.loss) : '—'}`], ['支援後の売変III', fInt(r.loss_after), `前年比 ${yoyOk(r.loss_after_yoy) ? fYoy1(r.loss_after_yoy) : '—'}`],
-  ];
-  const tbl = mk('table', 'ac-table sx-sup-t'); const tb = mk('tbody');
-  rows.forEach(([a, b, c]) => { const tr = mk('tr'); tr.append(td(a), td(b), td(c, c.includes('前年比') && parseFloat(c.replace(/[^0-9.]/g, '')) < 100 && a.includes('荒利') ? 'ac-neg' : '')); tb.append(tr); });
-  tbl.append(tb);
-  const sim = mk('div', 'sx-sim');
-  sim.append(mk('h3', null, '支援が終わった場合の試算'),
-    mk('p', null, `今の販売・値引・廃棄が変わらないと仮定すると、荒利益高は ${fInt(r.gp_after)} → ${fInt(r.gp)}円／日（${sgnY(r.gp - r.gp_after)}円、1か月30日で約${fInt(Math.round((r.gp_after - r.gp) * 30 / 1000))}千円の減少）。荒利益のうち ${share == null ? '—' : fRate(share)} が支援によるものです。`),
-    mk('p', 'ac-note', r.gp_after_yoy != null && yoyOk(r.gp_after_yoy) && +r.gp_after_yoy < 100 ? '支援後でも荒利益は前年を下回っています。支援で悪化が見えにくくなっていないか、支援前の荒利益と売変IIIで確認してください。' : '支援後の荒利益は前年以上ですが、支援を除いた荒利益も確認してください。'));
-  const ch = mk('div', 'sx-sup-chart');
-  box.replaceChildren(mk('p', 'sx-sup-w', `${wl}（7日間の確定値・1日あたり）`), tbl, sim, mk('h3', 'sx-h3', '支援前と支援後の荒利益（週ごと）'), ch);
-  requestAnimationFrame(() => lineChart(ch, { xs: sup.map((x) => x.week_start), xLabel: (k) => wkLabel(k, addDays(k, 6)), xShort: wkShort, fmt: (v) => (v == null ? '—' : fInt(Math.round(v))),
-    series: [{ name: '支援前', color: 'var(--cds-chart-muted)', values: new Map(sup.map((x) => [x.week_start, +x.gp])) }, { name: '支援後', color: 'var(--ax-navy)', emph: true, values: new Map(sup.map((x) => [x.week_start, +x.gp_after])) }] }));
-}
-
-function axCatDetail(D, S, W) {
-  const box = el('sx-cat-detail');
-  const c = axState.cat;
-  if (!c || !D.cats.includes(c)) { box.hidden = true; return; }
-  box.hidden = false;
-  const i = D.weeks.indexOf(W), wk = D.weeks.slice(Math.max(0, i - 7), i + 1);
-  const rows = wk.map((w) => axRow(D, S, w, c));
-  el('sx-cat-title').textContent = `${S}　${c}　直近${wk.length}週の推移（1日あたり）`;
-  const MET = [['販売高', (r) => +r.sales, 'var(--ax-navy)'], ['値引高', (r) => +r.discount, 'var(--ax-warn)'], ['廃棄高', (r) => +r.waste, 'var(--color-bad)'], ['荒利益高', (r) => +r.gross_profit, 'var(--color-ok)']];
-  const grid = el('sx-cat-grid'); grid.replaceChildren();
-  MET.forEach(([l, f, col]) => {
-    const vals = rows.map((r) => (r ? f(r) : null)); const last = vals[vals.length - 1];
-    const cell = mk('div', 'sx-cat-m'); cell.append(mk('span', 'sx-kpi-l', l), mk('span', 'sx-cat-v', last == null ? '—' : fInt(last)));
-    const sp = mk('div', 'sx-cat-sp'); cell.append(sp); grid.append(cell);
-    requestAnimationFrame(() => axMini(sp, vals, wk.map(wkShort), { h: 56, color: col, fmt: fInt }));
-  });
-  const t = el('sx-cat-table');
-  const hr = mk('tr'); hr.append(mk('th', null, '週'), mk('th', null, '販売高'), mk('th', null, '値引高'), mk('th', null, '廃棄高'), mk('th', null, '荒利益高'), mk('th', null, '売変III率'), mk('th', null, '採用SKU'), mk('th', null, '機会ロス'));
-  t.querySelector('thead').replaceChildren(hr);
-  t.querySelector('tbody').replaceChildren(...wk.map((w, j) => { const r = rows[j], tr = mk('tr', w === W ? 'cur' : ''); if (!r) { tr.append(td(wkShort(w) + '週'), td('—'), td('—'), td('—'), td('—'), td('—'), td('—'), td('—')); return tr; } const m = cm(r);
-    tr.append(td(wkShort(w) + '週'), td(fInt(m.s)), td(fInt(m.d)), td(fInt(m.w)), td(fInt(m.g), m.g < 0 ? 'ac-neg' : ''), td(m.lr == null ? '—' : fRate(m.lr), 'ac-loss'), td(r.sku_rate == null ? '—' : r.sku_rate + '%'), td(num(r.opp_loss) == null ? '—' : fInt(r.opp_loss))); return tr; }));
-  el('sx-cat-close').onclick = () => { axState.cat = null; draw(); };
-}
-
-/* ---------- ドライバ検証（判定は店舗別ページと同じ axJudge を使う） ---------- */
-const DRV_CH = { dec: '▼', inc: '▲', over: 'S', under: 'S', disc: '値', keep: '→', hold: '・' };
-const DRV_L = Object.fromEntries(Object.entries(JD).map(([k, [l]]) => [k, [l, l, DRV_CH[k]]]));
+/* ---------- ドライバ検証 ---------- */
+const DRV = { sell: 0.90, loss: 0.08 };
+const DRV_L = { up: ['▲ 上げるべき', '▲上げる', '▲'], hold: ['→ 上げない', '→上げない', '→'], down: ['▼ 下げる検討', '▼下げる', '▼'], over: ['SKU多い：まず絞る', 'SKU多い', 'S'], sku: ['SKU不足：まず100%に', 'SKU不足', 'S'] };
 const drvState = { store: null };
 function drvJudge(r) {
-  const j = axJudge(axData(), r.store, r.week_start, r.category);
-  return j && { k: j.k, sell: j.sell, lr: j.lr, sku: j.sku, why: j.why };
-}
-function drvRules() {
-  const C = axCfg, dl = el('drv-rules-dl'); if (!dl) return;
-  const R = [['販売率', '販売高 ÷（販売高 ＋ 値引高 ＋ 廃棄高）。売変III率 ＋ 販売率 ＝ 100%。'], ['売変III率', '（値引高 ＋ 廃棄高）÷ 仕入高。仕入高 ＝ 販売高 ＋ 値引高 ＋ 廃棄高。'],
-    ['hold', `販売高が${fInt(C.minSales)}円／日未満。少なすぎて判断できません。`],
-    ['over', `採用SKUが${C.skuOver}%以上で、売変III率も${C.lossHi}%以上。まず推奨より多いSKUを絞ります。`],
-    ['disc', `値引一致率が${C.matchLow}%未満で、廃棄が${fInt(C.wasteMin)}円／日以上かつ値引より多い。値引推奨が実行されているか確認します。`],
-    ['dec', `売変III率が${C.lossHi}%以上の週が直近3週のうち2週以上あり、今週の廃棄も${fInt(C.wasteMin)}円／日以上。発注数・ドライバを下げる候補です。`],
-    ['under', `採用SKUが${C.skuUnder}%未満で、売変III率は${C.lossLo}%以下。推奨SKUをそろえる候補です。`],
-    ['inc', `売変III率が2週続けて${C.lossLo}%以下で、販売が直近3週平均から5%以上落ちていない。機会ロスのデータがある週は${fInt(C.oppMin)}円／日以上のとき。データがない週は「欠品の確認が必要」な候補として出します。`],
-    ['keep', '上のどれにも当てはまらない。売変III率が高いのが今週だけのときも、一時的かどうか翌週に確認するためここに入ります。']];
-  dl.replaceChildren(...R.flatMap(([k, d]) => { const dt = document.createElement('dt'); if (JD[k]) { const s = document.createElement('span'); s.className = 'ac-drv ' + k; s.textContent = JD[k][0]; dt.append(s); } else dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = d; return [dt, dd]; }));
+  const s = +r.sales, d = +r.discount, w = +r.waste;
+  if (!(s > 0)) return null;
+  const sell = s / (s + d + w), lr = (d + w) / (s + d + w), sku = r.sku_rate == null ? null : +r.sku_rate;
+  let k;
+  // 上げるのは「販売率90%超・採用SKU100%以下・売変III率（値引＋廃棄）÷仕入高 8%以下」がそろったときだけ
+  if (sell > DRV.sell) k = sku != null && sku > 100 ? 'over' : lr <= DRV.loss ? 'up' : 'hold';
+  else if (sku == null) k = 'sku';
+  else k = sku < 100 ? 'sku' : sku > 100 ? 'over' : 'down';
+  return { k, sell, lr, sku };
 }
 function drawDriver() {
   if (!ok('weekly_total', 'weekly_category')) return;
@@ -2376,12 +1624,11 @@ function drawDriver() {
   const idx = new Map(wc.map((r) => [r.store + '|' + r.week_start + '|' + r.category, r]));
   const cats = [...new Set(wc.map((r) => r.category))];
   const cur = wc.filter((r) => r.week_start === W);
-  const cnt = Object.fromEntries(JD_ORDER.map((k) => [k, 0]));
-  drvRules();
+  const cnt = { up: 0, down: 0, over: 0, sku: 0, hold: 0 };
   cur.forEach((r) => { const j = drvJudge(r); if (j) cnt[j.k] += 1; });
   el('drv-eyebrow').textContent = `ドライバ検証　${wkLabel(W, endOf.get(W))}　5店×カテゴリ`;
   const b = (t, c) => { const x = document.createElement('b'); x.textContent = t; x.className = c; return x; };
-  el('drv-head').replaceChildren('発注増検討 ', b(`${cnt.inc}件`, 'ac-pos'), '・発注減検討 ', b(`${cnt.dec}件`, 'ac-neg'), '・値引実行確認 ', b(`${cnt.disc}件`, ''), '・SKUの確認 ', b(`${cnt.over + cnt.under}件`, ''), '。');
+  el('drv-head').replaceChildren('上げるべき ', b(`${cnt.up}件`, 'ac-pos'), '・下げる検討 ', b(`${cnt.down}件`, 'ac-neg'), '・SKUの確認 ', b(`${cnt.sku + cnt.over}件`, ''), '。');
   if (!drvState.store || !order.includes(drvState.store)) drvState.store = order[0];
   // マトリクス
   const t = el('drv-matrix');
@@ -2395,7 +1642,7 @@ function drawDriver() {
       if (j) {
         const tag = document.createElement('span'); tag.className = 'ac-drv ' + j.k; tag.textContent = DRV_L[j.k][1];
         const rr = document.createElement('span'); rr.className = 'r'; rr.textContent = fRate(j.sell);
-        cell.append(tag, rr); cell.title = `${st} ${c}：${DRV_L[j.k][0]}（${j.why}）`;
+        cell.append(tag, rr); cell.title = `${st} ${c}：販売率 ${fRate(j.sell)}・売変III率 ${fRate(j.lr)}・採用SKU ${j.sku == null ? '—' : j.sku + '%'}`;
         cell.addEventListener('click', () => { drvState.store = st; draw(); el('drv-detail-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
       } else cell.textContent = '—';
       tr.append(cell);
@@ -2409,7 +1656,7 @@ function drawDriver() {
   }));
   el('drv-detail-title').textContent = `${drvState.store}　カテゴリ別の判定`;
   const last4 = weeks.filter((w) => w <= W).slice(-4);
-  const rank = Object.fromEntries(JD_ORDER.map((k, i) => [k, i]));
+  const rank = { up: 0, down: 1, over: 2, sku: 3, hold: 4 };
   const rows = cats.map((c) => ({ c, r: idx.get(drvState.store + '|' + W + '|' + c) })).filter((x) => x.r).map((x) => ({ ...x, j: drvJudge(x.r) })).filter((x) => x.j)
     .sort((a, z) => rank[a.j.k] - rank[z.j.k] || z.r.sales - a.r.sales);
   el('drv-table').querySelector('tbody').replaceChildren(...rows.map(({ c, r, j }) => {
@@ -2418,7 +1665,7 @@ function drawDriver() {
     const h = document.createElement('td'); h.className = 'ac-drv-hist';
     last4.forEach((w) => { const rw = idx.get(drvState.store + '|' + w + '|' + c), jw = rw && drvJudge(rw); const sp = document.createElement('span'); sp.className = jw ? jw.k : ''; sp.textContent = jw ? DRV_L[jw.k][2] : '・'; sp.title = `${wkLabel(w, endOf.get(w))}：${jw ? DRV_L[jw.k][0] + '（販売率 ' + fRate(jw.sell) + '）' : 'データなし'}`; h.append(sp); });
     tr.append(td(c), td(fInt(r.sales)), td(fInt(r.discount)), td(fInt(r.waste)),
-      td(fRate(j.sell)), td(fRate(j.lr), j.lr * 100 >= axCfg.lossHi ? 'ac-neg' : j.lr * 100 <= axCfg.lossLo ? 'ac-pos' : ''),
+      td(fRate(j.sell), j.sell > DRV.sell ? 'ac-pos' : 'ac-neg'), td(fRate(j.lr), j.lr > DRV.loss ? 'ac-neg' : 'ac-pos'),
       td(j.sku == null ? '—' : `${j.sku}%`, j.sku != null && j.sku !== 100 ? 'ac-neg' : ''), v, h);
     return tr;
   }));
@@ -2430,7 +1677,7 @@ function draw() {
   if (state.page === 'compare') drawCompare();
   if (state.page === 'sim') drawSim();
   if (state.page === 'support') drawSupport();
-  if (state.page === 'store') { drawStoreAx(); if (el('sx-old').open) drawStore(); }
+  if (state.page === 'store') drawStore();
   if (state.page === 'month') drawMonth();
   if (state.page === 'driver') drawDriver();
   // グラフ（svg role=img）に、カードの見出しを読み上げ用の名前として付ける
