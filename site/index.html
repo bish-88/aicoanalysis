@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <title>AI.CO 週次検証</title>
 <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
-<script src="data.enc.js?v=20261227a"></script>
+<script src="data.enc.js?v=20261227b"></script>
 <style>
 :root{--color-bg:#f7f7f5;--color-panel:#ffffff;--color-fg:#1f2328;--color-fg-muted:#656d76;--color-border-line:#e3e3df;--color-ok:#1a7f37;--color-bad:#cf222e;
 --cds-chart-grid:#ececea;--cds-chart-axis:#9aa0a6;--cds-chart-muted:#b4b8bd;--cds-chart-reference:#8c9196;--cds-border:#d8d8d4;--cds-surface-popover:#ffffff;--cds-text-secondary:#656d76;
@@ -1802,8 +1802,8 @@ function posModel(hist, T) {
   Object.assign(out, { m, k, r2, T, n: hist.length });
   if (!(m > 0 && k > 0) || !(r2 >= 0.9)) { out.why = `荒利の式が当てはまらない（R² ${isFinite(r2) ? r2.toFixed(2) : '—'}）`; return out; }
   const q = m / (m + k), stf = (cv) => { const P = posM.Pstar(1, cv, q); return posM.ES(1, cv, P) / P; };
-  if (stf(6) > T || stf(0.01) < T) { out.why = 'この式では頂点を適正販売率に合わせられない（適正販売率が低すぎるか高すぎる）'; return out; }
-  const cv = posM.bis((x) => stf(x) - T, 0.01, 6);
+  if (stf(30) > T || stf(0.01) < T) { out.why = 'この式では頂点を適正販売率に合わせられない'; return out; }
+  const cv = posM.bis((x) => stf(x) - T, 0.01, 30);
   const h = hist[hist.length - 1];
   if (!(h.s > 0)) { out.why = '1週前の販売がない'; return out; }
   const Pnow = h.s + h.l, Pfit = Math.max(Pnow, h.s / 0.99);
@@ -1820,14 +1820,17 @@ function posAnalyze(store, week) {
   const wc = dash.data('weekly_category').data.filter((r) => r.store === store && r.week_start <= week);
   const wt = dash.data('weekly_total').data, wkEnd = new Map(wt.map((r) => [r.week_start, r.week_end]));
   const weeks = [...new Set(wc.map((r) => r.week_start))].sort();
+  const tkAll = d3.rollup(dash.data('weekly_category').data.filter((r) => r.tekisei), (v) => d3.mean(v, (r) => r.tekisei), (r) => r.category);
   const tk = new Map(); dash.data('weekly_category').data.filter((r) => r.store === store && r.tekisei).sort((x, y) => x.week_start.localeCompare(y.week_start)).forEach((r) => tk.set(r.category, { v: r.tekisei / 100, w: r.week_start }));
   return POS_CATS.map((cat) => {
     const rows = weeks.map((w) => wc.find((r) => r.week_start === w && r.category === cat)).filter(Boolean)
       .map((r) => ({ w: r.week_start, e: wkEnd.get(r.week_start), s: +r.sales, d: +r.discount, wa: +r.waste, l: +r.discount + +r.waste, g: +r.gross_profit, rb: r.rec_buy, rs: r.rec_sales }));
     const last = rows[rows.length - 1];
     if (!last || last.w !== week || !(last.s + last.l > 0)) return { cat, none: true, judge: 'na', pts: [] };
-    const T = tk.get(cat)?.v ?? null;
+    const tOther = !tk.has(cat) && tkAll.has(cat);
+    const T = tk.get(cat)?.v ?? (tOther ? tkAll.get(cat) / 100 : null);
     const model = posModel(rows.map((r) => ({ s: r.s, l: r.l, g: r.g })), T);
+    if (model.ok && tOther) model.ref.push('この店の適正販売率がないため、ほかの店の平均を使用');
     const pts = rows.slice(-4);
     const sell = (r) => (r.s + r.l > 0 ? r.s / (r.s + r.l) : null);
     const sellNow = sell(last), sell4 = d3.sum(pts, (r) => r.s) / d3.sum(pts, (r) => r.s + r.l);
@@ -1902,7 +1905,7 @@ function drawPosition() {
   add('1週前 販売高', fInt(a.last.s)); add('1週前 荒利益高', fInt(a.last.g)); add('1週前 仕入高', fInt(a.last.s + a.last.l));
   if (a.model.ok && a.model.best.P <= a.model.Pnow * 1.6) { const ref = a.rel === '参考値' ? '・参考値' : ''; add(`★の仕入高（推定${ref}）`, `${fInt(Math.round(a.model.best.P))}（${a.model.best.P >= a.model.Pnow ? '+' : '−'}${Math.abs((a.model.best.P / a.model.Pnow - 1) * 100).toFixed(0)}%）`); add(`★の荒利益高（推定${ref}）`, `${fInt(Math.round(a.model.best.g))}（${a.model.best.g >= a.last.g ? '+' : '−'}${fInt(Math.abs(Math.round(a.model.best.g - a.last.g)))}）`); }
   const ul = el('pos-reasons'); ul.replaceChildren(...a.R.map(([d, t]) => { const li = document.createElement('li'); const m = document.createElement('span'); m.className = `m ${d}`; m.textContent = d === 'up' ? '▲' : d === 'down' ? '▼' : '・'; const x = document.createElement('span'); x.textContent = t; li.append(m, x); return li; }));
-  if (a.T != null && a.tw) { const li = document.createElement('li'); li.innerHTML = '<span class="m hold">・</span>'; const x = document.createElement('span'); x.textContent = `適正販売率は ${wkLabel(a.tw)}週のAI.COレポートの値です。数字は1日あたりの金額です。`; x.style.color = 'var(--color-fg-muted)'; li.append(x); ul.append(li); }
+  if (a.T != null) { const li = document.createElement('li'); li.innerHTML = '<span class="m hold">・</span>'; const x = document.createElement('span'); x.textContent = `適正販売率は ${a.tw ? wkLabel(a.tw) + '週の' : ''}AI.COレポートの値です。数字は1日あたりの金額です。`; x.style.color = 'var(--color-fg-muted)'; li.append(x); ul.append(li); }
 }
 function posChart(box, a) {
   box.replaceChildren();
@@ -1934,7 +1937,7 @@ function posChart(box, a) {
   svg.append('text').attr('x', (mg.l + W - mg.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('販売高（1日あたり）');
   svg.append('text').attr('transform', `translate(13,${(mg.t + H - mg.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('荒利益高（1日あたり）');
   if (curve.length) {
-    svg.append('path').attr('clip-path', `url(#${cid})`).attr('d', d3.line().curve(d3.curveMonotoneX)(curve.map((c) => [x(c.s), y(c.g)]))).style('fill', 'none').style('stroke', '#4c78c9').attr('stroke-width', 2.25).attr('stroke-dasharray', a.rel === '参考値' ? '6 4' : null);
+    svg.append('path').attr('clip-path', `url(#${cid})`).attr('d', d3.line().curve(d3.curveMonotoneX)(curve.map((c) => [x(c.s), y(c.g)]))).style('fill', 'none').style('stroke', '#5b8def').attr('stroke-width', 3).attr('stroke-dasharray', a.rel === '参考値' ? '6 4' : null);
     if (!far) {
       const bx = x(M.best.s), by = y(M.best.g);
       svg.append('line').attr('x1', bx).attr('x2', bx).attr('y1', by).attr('y2', H - mg.b).style('stroke', '#e6a700').attr('stroke-dasharray', '3 3');
@@ -1944,7 +1947,7 @@ function posChart(box, a) {
       svg.append('text').attr('x', W - mg.r - 4).attr('y', mg.t + 14).attr('text-anchor', 'end').attr('font-size', 12).attr('font-weight', 600).style('fill', '#2f6fdf').text('頂点はもっと右（仕入を増やす方向）→');
     }
   } else {
-    svg.append('text').attr('x', (mg.l + W - mg.r) / 2).attr('y', mg.t + 16).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text(`曲線は推定不可：${M.why}`);
+    svg.append('text').attr('x', (mg.l + W - mg.r) / 2).attr('y', mg.t + 16).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('曲線は推定不可（理由は下に表示）');
   }
   const tip = makeTip(box);
   pts.slice().sort((p, q) => q.i - p.i).forEach((p) => {
