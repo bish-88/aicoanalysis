@@ -225,6 +225,35 @@ body{padding:24px 16px 48px}
   .ac-card{padding:var(--cds-pad-md)}
   .ac-big{font-size:20px}
 }
+/* ---------- 販売荒利ポジション ---------- */
+.ac-pos-grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(270px,1fr);gap:var(--cds-gap-lg);align-items:start}
+@media (max-width:880px){.ac-pos-grid{grid-template-columns:1fr}}
+.ac-pos-chart{position:relative;min-height:260px}
+.ac-pos-chart svg{display:block;overflow:visible}
+.ac-pos-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--cds-gap-sm)}
+.ac-pos-head h2{display:flex;align-items:center;gap:var(--cds-gap-sm);flex-wrap:wrap}
+.ac-judge{display:inline-flex;align-items:center;gap:4px;font-size:var(--cds-font-size-caption);font-weight:600;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.ac-judge.up{background:color-mix(in srgb,#2f6fdf 14%,transparent);color:#2f6fdf}
+.ac-judge.hold{background:var(--ac-good-bg);color:var(--color-ok)}
+.ac-judge.down{background:var(--ac-bad-bg);color:var(--color-bad)}
+.ac-judge.na{background:var(--ac-tint);color:var(--color-fg-muted)}
+.ac-rel{font-size:11px;border:1px solid var(--color-border-line);color:var(--color-fg-muted);border-radius:4px;padding:0 6px;white-space:nowrap}
+.ac-rel.warn{border-color:color-mix(in srgb,#e67700 50%,transparent);color:#b35c00}
+.ac-pos-list{display:flex;flex-direction:column;gap:2px;max-height:640px;overflow:auto}
+.ac-pos-item{font:inherit;display:grid;grid-template-columns:1fr auto;gap:2px var(--cds-gap-sm);align-items:center;text-align:left;width:100%;background:none;border:1px solid transparent;border-radius:var(--cds-radius);padding:8px 10px;color:var(--color-fg);cursor:pointer}
+.ac-pos-item:hover{background:var(--ac-tint)}
+.ac-pos-item[aria-pressed="true"]{border-color:var(--color-fg);background:var(--ac-tint)}
+.ac-pos-item:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
+.ac-pos-item .n{font-weight:600}
+.ac-pos-item .s{grid-column:1 / -1;font-size:11px;color:var(--color-fg-muted)}
+.ac-pos-reasons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:var(--cds-font-size-body);line-height:1.55}
+.ac-pos-reasons li{display:grid;grid-template-columns:1.4rem 1fr;gap:4px}
+.ac-pos-reasons .m{font-weight:700;text-align:center}
+.ac-pos-reasons .m.up{color:#2f6fdf}.ac-pos-reasons .m.down{color:var(--color-bad)}.ac-pos-reasons .m.hold{color:var(--color-fg-muted)}
+.ac-pos-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:var(--cds-gap-sm)}
+.ac-pos-kv div{background:var(--ac-tint);border-radius:var(--cds-radius);padding:8px 10px;display:flex;flex-direction:column;gap:2px}
+.ac-pos-kv span{font-size:11px;color:var(--color-fg-muted)}
+.ac-pos-kv b{font-size:var(--cds-font-size-body)}
 </style>
 
 <form class="ac-lock" id="lock" autocomplete="off">
@@ -264,6 +293,7 @@ body{padding:24px 16px 48px}
     <button type="button" class="ac-tab" role="tab" id="tab-store" data-page="store" aria-controls="store" aria-selected="false" tabindex="-1">店舗別</button>
     <button type="button" class="ac-tab" role="tab" id="tab-month" data-page="month" aria-controls="month" aria-selected="false" tabindex="-1">月次</button>
     <button type="button" class="ac-tab" role="tab" id="tab-driver" data-page="driver" aria-controls="driver" aria-selected="false" tabindex="-1">ドライバ検証</button>
+    <button type="button" class="ac-tab" role="tab" id="tab-position" data-page="position" aria-controls="position" aria-selected="false" tabindex="-1">販売荒利ポジション</button>
     <button type="button" class="ac-tab" role="tab" id="tab-notes" data-page="notes" aria-controls="notes" aria-selected="false" tabindex="-1">見方と所見</button>
   </div>
 
@@ -616,6 +646,42 @@ body{padding:24px 16px 48px}
     </div>
   </section>
 
+  <!-- 販売荒利ポジション -->
+  <section class="ac-page" id="position" role="tabpanel" aria-labelledby="tab-position" hidden>
+    <div class="ac-card ac-hero">
+      <p class="ac-note" id="pos-eyebrow">販売荒利ポジション</p>
+      <p class="ac-big" id="pos-head"><span class="dash-skeleton">—</span></p>
+      <p class="ac-note">荒利益を最大にするために、どのカテゴリの発注を増やすか・減らすかを見るページです。上の「表示する週」が1週前になります。</p>
+    </div>
+    <div class="ac-chips" id="pos-stores" role="group" aria-label="店舗"></div>
+    <div class="ac-pos-grid">
+      <div class="ac-card" id="pos-chart-card">
+        <div class="ac-pos-head"><h2 id="pos-title">—</h2><span id="pos-judge"></span></div>
+        <div class="ac-legend" id="pos-legend"></div>
+        <div class="ac-pos-chart" id="pos-chart"></div>
+        <div class="ac-pos-kv" id="pos-kv"></div>
+        <ul class="ac-pos-reasons" id="pos-reasons"></ul>
+      </div>
+      <div class="ac-card" id="pos-list-card">
+        <h2>カテゴリ別の改善判定</h2>
+        <p class="ac-note" id="pos-list-note">選ぶと左のグラフが切り替わります。</p>
+        <div class="ac-pos-list" id="pos-list" role="group" aria-label="カテゴリ"></div>
+      </div>
+    </div>
+    <details class="ac-card ac-details" id="pos-method">
+      <summary><h2>曲線の計算方法と限界</h2></summary>
+      <dl class="ac-dl">
+        <dt>荒利の式</dt><dd>店×カテゴリごとに、これまでの週（9/8週から）で「荒利益高 ＝ m×販売高 − k×売変III高」を最小二乗法で当てはめます。m は売れたときの荒利の割合、k は売れ残り（値引・廃棄）1円あたりで失う荒利です。当てはまり（R²）が0.9未満なら曲線は「推定不可」です。</dd>
+        <dt>売れ方のばらつき</dt><dd>需要を対数正規分布とみなし、仕入高を増やしたときの「販売高の期待値」と「売変IIIの期待値」を計算します（ニュースベンダーモデル）。ばらつきの大きさは、曲線の頂点の販売率がAI.COレポートの<b>適正販売率</b>と同じになるように決めています。</dd>
+        <dt>曲線の位置</dt><dd>1週前の仕入高と販売高を通るように需要の大きさを決めます。2〜4週前の点は実績の位置にそのまま置き、曲線に合わせて動かしません。</dd>
+        <dt>頂点（★）</dt><dd>荒利益が最大になる推定位置です。仕入高がそこまで動くと荒利益がどうなるかの目安で、最適な発注数そのものではありません。</dd>
+        <dt>参考値</dt><dd>次のときは「参考値」と表示します：データが10週未満／1週前に値引・廃棄がほぼない（販売率99%以上で需要の上限が読めない）／ばらつきが大きすぎる（売上の小さいカテゴリなど）／頂点が今の仕入高の1.6倍より遠い。</dd>
+        <dt>推定不可</dt><dd>適正販売率がない、当てはまりが悪い、データが足りないときは曲線を描きません。実績の点と判定の材料だけを表示します。</dd>
+        <dt>使っていないデータ</dt><dd>日別データ、推奨発注数・実績発注数（個数）、カテゴリ別の欠品・機会ロスは、今のデータにないため使っていません。推奨との差はAI.COレポートの「仕入高推奨差異」（%）で見ています。</dd>
+      </dl>
+    </details>
+  </section>
+
   <!-- 見方と所見 -->
   <section class="ac-page" id="notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
     <div class="ac-card" id="defs">
@@ -963,7 +1029,7 @@ function scatter(box, pts) {
 
 /* ---------- pages ---------- */
 // 「表示する週」と「この週のポイント」が効くタブ。ほかのタブでは隠して、選んでも変わらないものを見せない。
-const WEEK_PAGES = ['overview', 'store', 'driver'];
+const WEEK_PAGES = ['overview', 'store', 'driver', 'position'];
 function setPage(p) {
   state.page = p;
   document.querySelectorAll('.ac-tab').forEach((b) => { const on = b.dataset.page === p; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -1708,6 +1774,189 @@ function drawDriver() {
   }));
 }
 
+/* ---------- 販売荒利ポジション ---------- */
+const POS_CATS = ['弁当', 'チルド弁当', '常温寿司', 'おにぎり', '調理パン', 'ワンハンドスナック', '冷し麺', 'ホット麺', 'パスタ', '焼きそば他', 'サラダ', 'オリジナル惣菜', 'オリジナル軽食', 'チルド和洋菓子', '食卓パン', '菓子パン', '惣菜パン', '健康・機能性ベーカリー', 'カット野菜', 'カットフルーツ'];
+const POS_COL = ['#d32f2f', '#f08c00', '#7048e8', '#2b8a3e']; // 1週前, 2週前, 3週前, 4週前
+const POS_J = { up: '上方修正', hold: '推奨通り', down: '下方修正', na: '判定不可' };
+const POS_JS = { up: '発注増加を検討', hold: '現状維持', down: '発注削減を検討', na: 'データ不足' };
+const posM = {
+  erf(x) { const t = 1 / (1 + 0.3275911 * Math.abs(x)); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return x >= 0 ? y : -y; },
+  Phi(z) { return 0.5 * (1 + posM.erf(z / Math.SQRT2)); },
+  bis(f, a, b) { let fa = f(a); for (let i = 0; i < 90; i++) { const c = (a + b) / 2, fc = f(c); if ((fc > 0) === (fa > 0)) { a = c; fa = fc; } else b = c; } return (a + b) / 2; },
+  inv(q) { return posM.bis((z) => posM.Phi(z) - q, -8, 8); },
+  // 需要＝対数正規（平均M・変動係数cv）のとき、仕入Pでの販売高の期待値
+  ES(M, cv, P) { const s2 = Math.log(1 + cv * cv), s = Math.sqrt(s2), mu = Math.log(M) - s2 / 2; return M * posM.Phi((Math.log(P) - mu - s2) / s) + P * (1 - posM.Phi((Math.log(P) - mu) / s)); },
+  Pstar(M, cv, q) { const s2 = Math.log(1 + cv * cv); return Math.exp(Math.log(M) - s2 / 2 + Math.sqrt(s2) * posM.inv(q)); },
+};
+// 店×カテゴリの曲線を推定する。hist: 週順の実績（最後が1週前）、T: 適正販売率（0〜1）
+function posModel(hist, T) {
+  const out = { ok: false, ref: [], why: '' };
+  if (hist.length < 6) { out.why = 'データが6週未満'; return out; }
+  if (!T) { out.why = '適正販売率がない'; return out; }
+  let a = 0, b = 0, c = 0, d = 0, e = 0;
+  hist.forEach((h) => { a += h.s * h.s; b += h.s * h.l; c += h.l * h.l; d += h.s * h.g; e += h.l * h.g; });
+  const det = a * c - b * b;
+  if (!(Math.abs(det) > 0)) { out.why = '値引・廃棄の動きが少なく式を決められない'; return out; }
+  const m = (d * c - b * e) / det, k = -(a * e - b * d) / det;
+  const mg = d3.mean(hist, (h) => h.g), r2 = 1 - d3.sum(hist, (h) => (h.g - (m * h.s - k * h.l)) ** 2) / d3.sum(hist, (h) => (h.g - mg) ** 2);
+  Object.assign(out, { m, k, r2, T, n: hist.length });
+  if (!(m > 0 && k > 0) || !(r2 >= 0.9)) { out.why = `荒利の式が当てはまらない（R² ${isFinite(r2) ? r2.toFixed(2) : '—'}）`; return out; }
+  const q = m / (m + k), stf = (cv) => { const P = posM.Pstar(1, cv, q); return posM.ES(1, cv, P) / P; };
+  if (stf(6) > T || stf(0.01) < T) { out.why = 'この式では頂点を適正販売率に合わせられない（適正販売率が低すぎるか高すぎる）'; return out; }
+  const cv = posM.bis((x) => stf(x) - T, 0.01, 6);
+  const h = hist[hist.length - 1];
+  if (!(h.s > 0)) { out.why = '1週前の販売がない'; return out; }
+  const Pnow = h.s + h.l, Pfit = Math.max(Pnow, h.s / 0.99);
+  const M = posM.bis((x) => posM.ES(x, cv, Pfit) - h.s, h.s * 1e-3, h.s * 200);
+  const at = (P) => { const S = posM.ES(M, cv, P); return { P, s: S, g: m * S - k * (P - S) }; };
+  Object.assign(out, { ok: true, cv, M, Pnow, at, best: at(posM.Pstar(M, cv, q)) });
+  if (hist.length < 10) out.ref.push('データが10週未満');
+  if (h.s / Pnow >= 0.99) out.ref.push('1週前は値引・廃棄がほぼなく、需要の上限が読めない');
+  if (cv > 1.5) out.ref.push('売れ方のばらつきが大きい');
+  if (out.best.P > Pnow * 1.6) out.ref.push('頂点が今の仕入高の1.6倍より遠い');
+  return out;
+}
+function posAnalyze(store, week) {
+  const wc = dash.data('weekly_category').data.filter((r) => r.store === store && r.week_start <= week);
+  const wt = dash.data('weekly_total').data, wkEnd = new Map(wt.map((r) => [r.week_start, r.week_end]));
+  const weeks = [...new Set(wc.map((r) => r.week_start))].sort();
+  const tk = new Map(); dash.data('weekly_category').data.filter((r) => r.store === store && r.tekisei).sort((x, y) => x.week_start.localeCompare(y.week_start)).forEach((r) => tk.set(r.category, { v: r.tekisei / 100, w: r.week_start }));
+  return POS_CATS.map((cat) => {
+    const rows = weeks.map((w) => wc.find((r) => r.week_start === w && r.category === cat)).filter(Boolean)
+      .map((r) => ({ w: r.week_start, e: wkEnd.get(r.week_start), s: +r.sales, d: +r.discount, wa: +r.waste, l: +r.discount + +r.waste, g: +r.gross_profit, rb: r.rec_buy, rs: r.rec_sales }));
+    const last = rows[rows.length - 1];
+    if (!last || last.w !== week || !(last.s + last.l > 0)) return { cat, none: true, judge: 'na', pts: [] };
+    const T = tk.get(cat)?.v ?? null;
+    const model = posModel(rows.map((r) => ({ s: r.s, l: r.l, g: r.g })), T);
+    const pts = rows.slice(-4);
+    const sell = (r) => (r.s + r.l > 0 ? r.s / (r.s + r.l) : null);
+    const sellNow = sell(last), sell4 = d3.sum(pts, (r) => r.s) / d3.sum(pts, (r) => r.s + r.l);
+    const wr = (r) => (r.s > 0 ? r.wa / r.s : null), wrNow = wr(last), wrMed = d3.median(rows.slice(0, -1), wr);
+    // 判定の材料
+    const R = [];
+    let curve = null;
+    if (model.ok) {
+      const ratio = model.best.P / model.Pnow;
+      curve = ratio > 1.05 ? 'up' : ratio < 0.95 ? 'down' : 'hold';
+      R.push([curve, `曲線：頂点（★）は${ratio > 1.6 ? '今の仕入高の1.6倍より先（遠すぎるため金額は出しません）' : `今の仕入高の${(ratio * 100).toFixed(0)}%の位置`}${model.ref.length ? '（参考値）' : ''}`]);
+    } else R.push(['hold', `曲線：推定不可（${model.why}）`]);
+    const gapNow = T != null && sellNow != null ? sellNow - T : null, gap4 = T != null ? sell4 - T : null;
+    if (gapNow != null) R.push([gapNow > 0.02 ? 'up' : gapNow < -0.02 ? 'down' : 'hold', `販売率：1週前 ${fSell(sellNow)}・4週平均 ${fSell(sell4)}（適正販売率 ${fSell(T)}）`]);
+    else R.push(['hold', `販売率：1週前 ${fSell(sellNow)}・4週平均 ${fSell(sell4)}（適正販売率なし）`]);
+    if (wrNow != null && wrMed != null) R.push([wrNow > wrMed * 1.2 && wrNow - wrMed > 0.01 ? 'down' : 'hold', `廃棄率：1週前 ${fRate(wrNow)}（それまでの中央値 ${fRate(wrMed)}）`]);
+    if (last.rb != null) R.push([last.rb < 100 ? 'up' : 'hold', `仕入高推奨差異 ${last.rb}%：${last.rb < 100 ? '日次修正あり（推奨より少なく仕入）' : last.rb === 100 ? '日次修正なし' : 'ドライバどおり'}${last.rs != null ? `／販売高推奨差異 ${last.rs}%（${last.rs >= 100 ? '○' : '×'}）` : ''}`]);
+    else R.push(['hold', '推奨差異：この週のデータなし']);
+    R.push(['hold', '欠品・機会ロス：カテゴリ別のデータなし']);
+    // 判定：曲線の向きと実績（販売率・廃棄率・推奨差異）がそろったときだけ修正を出す
+    let judge = 'hold';
+    const dirUp = curve ? curve === 'up' : gapNow != null && gapNow > 0.02;
+    const dirDown = curve ? curve === 'down' : gapNow != null && gapNow < -0.02;
+    if (T == null && !model.ok) judge = 'na';
+    else if (dirUp && gap4 >= 0 && ((gapNow ?? 0) > 0.02 || (last.rb != null && last.rb < 100))) judge = 'up';
+    else if (dirDown && gap4 < 0 && ((gapNow ?? 0) < -0.02 || (wrNow != null && wrMed != null && wrNow > wrMed * 1.2))) judge = 'down';
+    const rel = !model.ok ? '推定不可' : model.ref.length ? '参考値' : '推定';
+    return { cat, rows, pts, last, T, tw: tk.get(cat)?.w, model, judge, rel, R, sellNow, sell4, wrNow };
+  });
+}
+const posStatePick = () => { if (!state.posCat) state.posCat = '弁当'; };
+function drawPosition() {
+  if (!ok('weekly_total', 'weekly_category')) { if (anyErr('weekly_total', 'weekly_category')) failLine(el('pos-chart')); return; }
+  const wt = dash.data('weekly_total').data, order = storeOrder(wt);
+  if (!state.posStore || !order.includes(state.posStore)) state.posStore = state.store && order.includes(state.store) ? state.store : order[0];
+  posStatePick();
+  el('pos-stores').replaceChildren(...order.map((s) => { const b = document.createElement('button'); b.className = 'ac-chip'; b.type = 'button'; b.textContent = s; b.title = fullName(s); b.setAttribute('aria-pressed', String(s === state.posStore)); b.addEventListener('click', () => { state.posStore = s; draw(); }); return b; }));
+  const A = posAnalyze(state.posStore, state.week).filter((a) => !a.none);
+  if (!A.length) { el('pos-head').textContent = 'この週のカテゴリ別データがありません'; el('pos-chart').replaceChildren(); el('pos-list').replaceChildren(); return; }
+  if (!A.some((a) => a.cat === state.posCat)) state.posCat = A[0].cat;
+  const cnt = (j) => A.filter((a) => a.judge === j).length;
+  const wkRow = wt.find((r) => r.week_start === state.week);
+  el('pos-eyebrow').textContent = `販売荒利ポジション ・ ${state.posStore} ・ 1週前＝${wkRow ? wkLabel(wkRow.week_start, wkRow.week_end) : ''}`;
+  const head = el('pos-head'); head.replaceChildren();
+  const ups = A.filter((a) => a.judge === 'up').map((a) => a.cat), downs = A.filter((a) => a.judge === 'down').map((a) => a.cat);
+  head.append(document.createTextNode(`発注を増やす候補 `)); const b1 = document.createElement('b'); b1.textContent = `${cnt('up')}`; head.append(b1);
+  head.append(document.createTextNode(`・減らす候補 `)); const b2 = document.createElement('b'); b2.textContent = `${cnt('down')}`; head.append(b2);
+  head.append(document.createTextNode(`・現状維持 ${cnt('hold')}カテゴリ${ups.length ? `。増やす候補：${ups.slice(0, 4).join('、')}${ups.length > 4 ? ' ほか' : ''}` : ''}${downs.length ? `。減らす候補：${downs.slice(0, 4).join('、')}${downs.length > 4 ? ' ほか' : ''}` : ''}`));
+  // 一覧
+  el('pos-list').replaceChildren(...A.map((a) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'ac-pos-item'; b.setAttribute('aria-pressed', String(a.cat === state.posCat));
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = a.cat;
+    const j = document.createElement('span'); j.className = `ac-judge ${a.judge}`; j.textContent = POS_J[a.judge];
+    const s = document.createElement('span'); s.className = 's'; s.textContent = `販売率 ${fSell(a.sellNow)}${a.T != null ? `（適正 ${fSell(a.T)}）` : ''}・曲線 ${a.rel}`;
+    b.append(n, j, s); b.addEventListener('click', () => { state.posCat = a.cat; draw(); if (window.innerWidth <= 880) el('pos-chart-card').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    return b;
+  }));
+  const a = A.find((x) => x.cat === state.posCat);
+  el('pos-title').textContent = `${state.posStore}　${a.cat}`;
+  const jb = el('pos-judge'); jb.replaceChildren();
+  const jj = document.createElement('span'); jj.className = `ac-judge ${a.judge}`; jj.textContent = `${POS_J[a.judge]}：${POS_JS[a.judge]}`;
+  const rl = document.createElement('span'); rl.className = `ac-rel${a.rel === '推定' ? '' : ' warn'}`; rl.textContent = `曲線：${a.rel}`; rl.title = a.model.ok ? a.model.ref.join('／') : a.model.why;
+  jb.append(jj, document.createTextNode(' '), rl);
+  // 凡例
+  const lg = el('pos-legend'); lg.replaceChildren();
+  ['1週前', '2週前', '3週前', '4週前'].forEach((t, i) => { const p = a.pts[a.pts.length - 1 - i]; if (!p) return; const s = document.createElement('span'); const d = document.createElement('span'); d.className = 'ac-dot'; d.style.background = POS_COL[i]; s.append(d, `${t}（${wkLabel(p.w, p.e)}）`); lg.append(s); });
+  if (a.model.ok) { const s = document.createElement('span'); s.textContent = `― 推定曲線${a.rel === '参考値' ? '（点線＝参考値）' : ''}　★ 荒利最大（推定）`; lg.append(s); }
+  posChart(el('pos-chart'), a);
+  // 数字
+  const kv = el('pos-kv'); kv.replaceChildren();
+  const add = (l, v) => { const d = document.createElement('div'); const s = document.createElement('span'); s.textContent = l; const b = document.createElement('b'); b.textContent = v; d.append(s, b); kv.append(d); };
+  add('1週前 販売高', fInt(a.last.s)); add('1週前 荒利益高', fInt(a.last.g)); add('1週前 仕入高', fInt(a.last.s + a.last.l));
+  if (a.model.ok && a.model.best.P <= a.model.Pnow * 1.6) { const ref = a.rel === '参考値' ? '・参考値' : ''; add(`★の仕入高（推定${ref}）`, `${fInt(Math.round(a.model.best.P))}（${a.model.best.P >= a.model.Pnow ? '+' : '−'}${Math.abs((a.model.best.P / a.model.Pnow - 1) * 100).toFixed(0)}%）`); add(`★の荒利益高（推定${ref}）`, `${fInt(Math.round(a.model.best.g))}（${a.model.best.g >= a.last.g ? '+' : '−'}${fInt(Math.abs(Math.round(a.model.best.g - a.last.g)))}）`); }
+  const ul = el('pos-reasons'); ul.replaceChildren(...a.R.map(([d, t]) => { const li = document.createElement('li'); const m = document.createElement('span'); m.className = `m ${d}`; m.textContent = d === 'up' ? '▲' : d === 'down' ? '▼' : '・'; const x = document.createElement('span'); x.textContent = t; li.append(m, x); return li; }));
+  if (a.T != null && a.tw) { const li = document.createElement('li'); li.innerHTML = '<span class="m hold">・</span>'; const x = document.createElement('span'); x.textContent = `適正販売率は ${wkLabel(a.tw)}週のAI.COレポートの値です。数字は1日あたりの金額です。`; x.style.color = 'var(--color-fg-muted)'; li.append(x); ul.append(li); }
+}
+function posChart(box, a) {
+  box.replaceChildren();
+  const W = Math.max(300, box.clientWidth), H = W < 520 ? 300 : 400, mg = { l: 62, r: 20, t: 18, b: 46 };
+  const pts = a.pts.map((p, i, arr) => ({ ...p, i: arr.length - 1 - i })); // i: 0=1週前
+  const M = a.model;
+  let curve = [], far = false;
+  if (M.ok) {
+    far = M.best.P > M.Pnow * 1.6;
+    const pHi = far ? M.Pnow * 1.6 : Math.max(M.best.P * 1.3, M.Pnow * 1.15), pLo = Math.min(M.Pnow, M.best.P, ...pts.map((p) => p.s + p.l)) * 0.6;
+    curve = d3.range(0, 121).map((i) => M.at(pLo + (pHi - pLo) * i / 120));
+  }
+  const xsV = [...pts.map((p) => p.s), ...(M.ok && !far ? [M.best.s] : [])], ysV = [...pts.map((p) => p.g), ...(M.ok && !far ? [M.best.g] : [])];
+  let x0 = d3.min(xsV), x1 = d3.max(xsV);
+  if (curve.length) { x0 = Math.min(x0, d3.min(curve, (c) => c.s)); x1 = Math.max(x1, d3.max(curve, (c) => c.s)); }
+  const padX = (x1 - x0) * 0.06 || x1 * 0.1 || 1;
+  let y1 = d3.max(ysV), y0 = d3.min(ysV);
+  if (curve.length) y1 = Math.max(y1, d3.max(curve, (c) => c.g));
+  const span = (y1 - y0) || Math.abs(y1) * 0.2 || 1; y0 -= span * 0.7; y1 += span * 0.12;
+  const x = d3.scaleLinear([x0 - padX, x1 + padX], [mg.l, W - mg.r]).nice(), y = d3.scaleLinear([y0, y1], [H - mg.b, mg.t]).nice();
+  const svg = d3.select(box).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img');
+  const cid = 'posclip' + Math.random().toString(36).slice(2, 8);
+  svg.append('clipPath').attr('id', cid).append('rect').attr('x', mg.l).attr('y', mg.t).attr('width', W - mg.l - mg.r).attr('height', H - mg.t - mg.b);
+  svg.selectAll(null).data(y.ticks(5)).join('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  svg.selectAll(null).data(y.ticks(5)).join('text').attr('x', mg.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').attr('font-size', 11).style('fill', 'var(--color-fg-muted)').text(fInt);
+  svg.selectAll(null).data(x.ticks(W < 520 ? 4 : 6)).join('text').attr('x', x).attr('y', H - mg.b + 18).attr('text-anchor', 'middle').attr('font-size', 11).style('fill', 'var(--color-fg-muted)').text(fInt);
+  svg.append('line').attr('x1', mg.l).attr('x2', W - mg.r).attr('y1', H - mg.b).attr('y2', H - mg.b).style('stroke', 'var(--color-fg-muted)');
+  svg.append('line').attr('x1', mg.l).attr('x2', mg.l).attr('y1', mg.t).attr('y2', H - mg.b).style('stroke', 'var(--color-fg-muted)');
+  svg.append('text').attr('x', (mg.l + W - mg.r) / 2).attr('y', H - 6).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('販売高（1日あたり）');
+  svg.append('text').attr('transform', `translate(13,${(mg.t + H - mg.b) / 2}) rotate(-90)`).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text('荒利益高（1日あたり）');
+  if (curve.length) {
+    svg.append('path').attr('clip-path', `url(#${cid})`).attr('d', d3.line().curve(d3.curveMonotoneX)(curve.map((c) => [x(c.s), y(c.g)]))).style('fill', 'none').style('stroke', '#4c78c9').attr('stroke-width', 2.25).attr('stroke-dasharray', a.rel === '参考値' ? '6 4' : null);
+    if (!far) {
+      const bx = x(M.best.s), by = y(M.best.g);
+      svg.append('line').attr('x1', bx).attr('x2', bx).attr('y1', by).attr('y2', H - mg.b).style('stroke', '#e6a700').attr('stroke-dasharray', '3 3');
+      svg.append('path').attr('d', d3.symbol(d3.symbolStar, 220)()).attr('transform', `translate(${bx},${by})`).style('fill', '#f2b705').style('stroke', '#a07800');
+      svg.append('text').attr('x', bx).attr('y', by - 12).attr('text-anchor', bx > W - 120 ? 'end' : 'middle').attr('font-size', 11).attr('font-weight', 600).style('fill', 'var(--color-fg)').text('荒利最大（推定）');
+    } else {
+      svg.append('text').attr('x', W - mg.r - 4).attr('y', mg.t + 14).attr('text-anchor', 'end').attr('font-size', 12).attr('font-weight', 600).style('fill', '#2f6fdf').text('頂点はもっと右（仕入を増やす方向）→');
+    }
+  } else {
+    svg.append('text').attr('x', (mg.l + W - mg.r) / 2).attr('y', mg.t + 16).attr('text-anchor', 'middle').attr('font-size', 12).style('fill', 'var(--color-fg-muted)').text(`曲線は推定不可：${M.why}`);
+  }
+  const tip = makeTip(box);
+  pts.slice().sort((p, q) => q.i - p.i).forEach((p) => {
+    const r = p.i === 0 ? 9 : 6.5;
+    svg.append('circle').attr('cx', x(p.s)).attr('cy', y(p.g)).attr('r', r).style('fill', POS_COL[p.i]).style('stroke', 'var(--color-panel)').attr('stroke-width', 1.5).style('cursor', 'pointer')
+      .call(hoverOn, () => { const sc = box.clientWidth / W; const P = p.s + p.l;
+        const L = [[POS_COL[p.i], '販売高', fInt(p.s)], [null, '荒利益高', fInt(p.g)], [null, '値引高', fInt(p.d)], [null, '廃棄高', fInt(p.wa)], [null, '廃棄率', p.s > 0 ? fRate(p.wa / p.s) : '—'], [null, '販売率', P > 0 ? fSell(p.s / P) : '—']];
+        L.push([null, '推奨／実績発注', p.rb != null ? `仕入高推奨差異 ${p.rb}%（個数のデータなし）` : '個数・推奨差異のデータなし']);
+        tip.show(x(p.s) * sc, y(p.g) * sc, `${['1週前', '2週前', '3週前', '4週前'][p.i]} ${wkLabel(p.w, p.e)}`, L); }, () => tip.hide());
+  });
+}
+
 function draw() {
   drawHeader();
   if (state.page === 'overview') drawOverview();
@@ -1717,6 +1966,7 @@ function draw() {
   if (state.page === 'store') drawStore();
   if (state.page === 'month') drawMonth();
   if (state.page === 'driver') drawDriver();
+  if (state.page === 'position') drawPosition();
   // グラフ（svg role=img）に、カードの見出しを読み上げ用の名前として付ける
   document.querySelectorAll('.ac-page:not([hidden]) svg[role="img"]').forEach((svg) => {
     const h = svg.closest('.ac-card')?.querySelector('h2');
